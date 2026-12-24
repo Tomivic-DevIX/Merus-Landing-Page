@@ -283,6 +283,7 @@
 }
 
 html { scroll-behavior: auto; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
 .merus-wave-text { font-family: var(--font-manrope), sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; }
 @keyframes merus-pan { from { transform: scale(1.02) translate3d(0, 0, 0); } to { transform: scale(1.1) translate3d(-1.5%, -1%, 0); } }

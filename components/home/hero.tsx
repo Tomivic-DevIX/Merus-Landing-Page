@@ -227,7 +227,7 @@ export function Hero({ areas }: { areas: ServiceArea[] }) {
     <section
       ref={box}
       aria-label="MERUS"
-      className="relative isolate flex h-[100svh] min-h-[640px] flex-col overflow-hidden bg-[#03182f] text-white [--row:clamp(188px,25svh,244px)]"
+      className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-[#03182f] text-white [--row:clamp(176px,25svh,244px)] md:h-[100svh] md:min-h-[640px]"
       style={{ marginTop: -lift }}>
       {/* Ilorin at night, close in, under a navy veil; fine grain over the whole screen. */}
       <HeroMap className="absolute inset-0 -z-20" anchor={anchor} />
@@ -238,9 +238,9 @@ export function Hero({ areas }: { areas: ServiceArea[] }) {
       />
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 opacity-[0.05]" style={{ backgroundImage: "url(/img/hero/noise.png)", backgroundSize: "1024px 1024px" }} />
 
-      <div className="mx-auto flex min-h-0 w-full max-w-[1180px] flex-1 flex-col items-center justify-between gap-5 px-4 pb-6 text-center md:gap-6 md:pb-8" style={{ paddingTop: lift + 20 }}>
+      <div className="mx-auto flex min-h-0 w-full max-w-[1180px] flex-1 flex-col items-center justify-between gap-4 px-4 pb-3 text-center md:gap-6 md:pb-8" style={{ paddingTop: lift + 20 }}>
        <div ref={words} className="flex flex-col items-center">
-        <motion.h1 {...rise(0)} className="max-w-[900px] text-[clamp(2.4rem,min(6.6vw,8svh),5.125rem)] font-medium leading-[1.06] tracking-[-0.035em] text-[#f5f7fa]">
+        <motion.h1 {...rise(0)} className="max-w-[900px] text-[clamp(2.1rem,9.4vw,2.6rem)] font-medium sm:text-[clamp(2.4rem,min(6.6vw,8svh),5.125rem)] leading-[1.06] tracking-[-0.035em] text-[#f5f7fa]">
           {t("home.h1a")}
           <br />
           {t("home.h1b")}
@@ -330,7 +330,7 @@ export function Hero({ areas }: { areas: ServiceArea[] }) {
           </button>
         </div>
         {/* On a phone, three bars under the strip show there is more to swipe to, and where you are. */}
-        <div className="mt-3 flex justify-center gap-1.5 md:hidden" aria-hidden>
+        <div className="mt-2 flex justify-center gap-1.5 md:hidden" aria-hidden>
           {[0, 1, 2].map((k) => (
             <button
               key={k}
