@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MERUS header</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#C94E00}a:hover{color:#9E3D00}
+.h1{font-size:60px;line-height:60px;font-weight:600;letter-spacing:-0.035em;text-wrap:balance}
+.h2{font-size:48px;line-height:48px;font-weight:600;letter-spacing:-0.03em;text-wrap:balance}
+.h3{font-size:36px;line-height:40px;font-weight:600;letter-spacing:-0.025em;text-wrap:balance}
+.h5{font-size:24px;line-height:32px;font-weight:600;letter-spacing:-0.015em;text-wrap:balance}
+.grad{background:linear-gradient(90deg,#000000,#666666);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{transition:transform 300ms cubic-bezier(0.22,1,0.36,1),background-color 300ms cubic-bezier(0.22,1,0.36,1)}.btn:active{transform:scale(0.98)}
+.mv{animation-timing-function:cubic-bezier(0.22,1,0.36,1)}
+.mq{animation:mq 36s linear infinite}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.drive{offset-rotate:0deg;offset-anchor:50% 70%;animation:dr 14s cubic-bezier(0.22,1,0.36,1) infinite}
+@keyframes dr{from{offset-distance:0%}to{offset-distance:100%}}
+.hp{animation:hp 2s cubic-bezier(0.22,1,0.36,1) infinite}
+@keyframes hp{from{transform:scale(0.6);opacity:0.8}to{transform:scale(2.6);opacity:0}}
+@media (prefers-reduced-motion: reduce){.mv,.mq,.drive,.hp,.w,.qrl,.ql,.bar,.flo{animation:none!important}}
+</style>
+</helmet>
+<div style="font-family: 'Manrope', system-ui, sans-serif; color: #0B1B2E; width: 100%; background: transparent">
+<div style="height: 40px; background: #041F3C; color: #FFFFFF; display: flex; align-items: stretch; overflow: hidden">
+<div style="flex: none; display: flex; align-items: center; gap: 8px; padding: 0 16px 0 24px; font-size: 12px; line-height: 16px; font-weight: 600; background: #0A2B50"><span style="position: relative; width: 8px; height: 8px"><span class="hp" style="position: absolute; inset: 0; border-radius: 9999px; background: #3DDC84"></span><span style="position: absolute; inset: 0; border-radius: 9999px; background: #3DDC84"></span></span>Live service areas</div>
+<div style="flex: 1; min-width: 0; overflow: hidden; display: flex; align-items: center">
+<div class="mq" style="display: flex; flex: none; white-space: nowrap">
+<sc-for list="{{ loop }}" as="a" hint-placeholder-count="8">
+<a href="Area.dc.html" style="display: inline-flex; align-items: center; gap: 12px; padding: 0 32px; color: #FFFFFF; text-decoration: none; font-size: 14px; line-height: 20px"><svg width="16" height="16" viewBox="0 0 256 256" fill="#F66001" aria-hidden="true" style="flex: none"><path d="M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z"/></svg><span style="font-weight: 600">{{ a.name }}</span><span style="color: #9FB2C8">{{ a.note }}</span><span style="padding: 2px 8px; border-radius: 9999px; border: 1px solid #1B3D63; font-size: 12px; line-height: 16px; color: #C9D4E2">Rides and parcels</span></a>
+</sc-for>
+</div>
+</div>
+<a href="Area.dc.html" style="flex: none; display: flex; align-items: center; gap: 8px; padding: 0 24px; color: #FFFFFF; text-decoration: none; font-size: 12px; line-height: 16px; font-weight: 600; background: #0A2B50">Is my street covered?</a>
+</div>
+<div style="padding: 16px 24px 0; display: flex; justify-content: center">
+<div style="position: relative; display: flex; align-items: center; gap: 24px; padding: 8px 8px 8px 16px; border-radius: 9999px; background: rgba(255,255,255,0.78); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(4,31,60,0.08); box-shadow: 0 1px 2px rgba(4,31,60,0.04), 0 16px 32px rgba(4,31,60,0.08); flex-wrap: wrap">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 8px; text-decoration: none; color: #041F3C"><img src="/_blob/1633540ed2847ddd614a3039ff496179" alt="" style="width: 40px; height: 24px; object-fit: contain"><span style="font-size: 20px; line-height: 28px; font-weight: 700; letter-spacing: -0.02em">MERUS</span></a>
+<nav aria-label="Main" style="display: flex; gap: 4px">
+<sc-for list="{{ nav }}" as="n" hint-placeholder-count="6">
+<a href="{{ n.href }}" aria-current="{{ n.current }}" style="padding: 8px 12px; border-radius: 9999px; text-decoration: none; font-size: 14px; line-height: 20px; font-weight: 500; background: {{ n.bg }}; color: {{ n.fg }}">{{ n.label }}</a>
+</sc-for>
+</nav>
+<div style="display: flex; align-items: center; gap: 8px">
+<a class="btn" href="Language.dc.html" aria-label="Change language, English selected" style="display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 9999px; color: #041F3C; text-decoration: none; font-size: 14px; line-height: 20px; font-weight: 600; background: #F5F6F8"><svg width="16" height="16" viewBox="0 0 256 256" fill="#041F3C" aria-hidden="true" style="flex: none"><path d="M247.15,212.42l-56-112a8,8,0,0,0-14.31,0l-21.71,43.43A88,88,0,0,1,108,126.93,103.65,103.65,0,0,0,135.69,64H160a8,8,0,0,0,0-16H104V32a8,8,0,0,0-16,0V48H32a8,8,0,0,0,0,16h87.63A87.76,87.76,0,0,1,96,116.35a87.74,87.74,0,0,1-19-31,8,8,0,1,0-15.08,5.34A103.63,103.63,0,0,0,84,127a87.55,87.55,0,0,1-52,17,8,8,0,0,0,0,16,103.46,103.46,0,0,0,64-22.08,104.18,104.18,0,0,0,51.44,21.31l-26.6,53.19a8,8,0,0,0,14.31,7.16L148.94,192h70.11l13.79,27.58A8,8,0,0,0,240,224a8,8,0,0,0,7.15-11.58ZM156.94,176,184,121.89,211.05,176Z"/></svg>EN</a>
+<a class="btn" href="https://merus.expo.app" style="padding: 8px 12px; border-radius: 9999px; background: #041F3C; color: #FFFFFF; text-decoration: none; font-size: 14px; line-height: 20px; font-weight: 600">Open web app</a>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 40px; right: 40px; bottom: -12px; height: 12px">
+<div style="position: absolute; left: 0; right: 0; top: 5px; border-top: 2px dotted #F9B88C"></div>
+<img class="drive" src="/_blob/2bfe1bbd5a3a295fd090b57bf1233144" alt="" style="position: absolute; left: 0; top: -6px; width: 32px; height: 18px; offset-path: path('M0 6 L700 6'); offset-distance: 35%">
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active": {"editor": "enum", "options": ["home", "ride", "send", "business", "drive", "prices", "about"], "default": "home"}, "$preview": {"width": 1440, "height": 152}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const active = this.props.active ?? 'home';
+    const areas = [{ name: 'Ilorin', note: 'Kwara State' }, { name: 'Oyo', note: 'Oyo State' }];
+    const loop = [...areas, ...areas, ...areas, ...areas, ...areas, ...areas, ...areas, ...areas];
+    const items = [['ride','Ride','Ride.dc.html'],['send','Send','Send.dc.html'],['business','Business','Business.dc.html'],['drive','Drive','Drive.dc.html'],['prices','Prices','Prices.dc.html'],['about','About','About.dc.html']];
+    const nav = items.map(([id, label, href]) => ({ label, href, current: id === active ? 'page' : 'false', bg: id === active ? '#EEF1F5' : 'transparent', fg: id === active ? '#041F3C' : '#4A5A6C' }));
+    return { loop, nav };
+  }
+}
+</script>
+</body>
+</html>

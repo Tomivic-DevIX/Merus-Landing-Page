@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Page not found</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#C94E00}a:hover{color:#9E3D00}
+.h1{font-size:60px;line-height:60px;font-weight:600;letter-spacing:-0.035em;text-wrap:balance}
+.h2{font-size:48px;line-height:48px;font-weight:600;letter-spacing:-0.03em;text-wrap:balance}
+.h3{font-size:36px;line-height:40px;font-weight:600;letter-spacing:-0.025em;text-wrap:balance}
+.h5{font-size:24px;line-height:32px;font-weight:600;letter-spacing:-0.015em;text-wrap:balance}
+.grad{background:linear-gradient(90deg,#000000,#666666);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{transition:transform 300ms cubic-bezier(0.22,1,0.36,1),background-color 300ms cubic-bezier(0.22,1,0.36,1)}.btn:active{transform:scale(0.98)}
+.mv{animation-timing-function:cubic-bezier(0.22,1,0.36,1)}
+.flo{animation:flo 6s cubic-bezier(0.22,1,0.36,1) infinite alternate}
+@keyframes flo{from{transform:translateY(8px)}to{transform:translateY(-8px)}}
+.w{animation:w 800ms cubic-bezier(0.22,1,0.36,1) both}
+@keyframes w{from{color:rgba(11,27,46,0.28)}to{color:#0B1B2E}}
+.spot{animation:spot 9s cubic-bezier(0.22,1,0.36,1) infinite alternate}
+@keyframes spot{from{transform:translate(-160px,-40px)}to{transform:translate(160px,40px)}}
+@media (prefers-reduced-motion: reduce){.spot{animation:none!important}}
+@media (prefers-reduced-motion: reduce){.mv,.mq,.drive,.hp,.w,.qrl,.ql,.bar,.flo{animation:none!important}}
+</style>
+</helmet>
+<div style="font-family: 'Manrope', system-ui, sans-serif; color: #0B1B2E; background: #FFFFFF; width: 100%; overflow: hidden">
+<dc-import name="Header" active="none" hint-size="100%,152px"></dc-import>
+<main id="main">
+<section style="padding: 48px 40px 96px; background: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto">
+<div style="position: relative; height: 560px; border-radius: 24px; overflow: hidden; background: #181818; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center">
+<div class="spot" aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 560px; height: 560px; margin: -280px 0 0 -280px; border-radius: 9999px; background: radial-gradient(circle, rgba(255,255,255,0.14), rgba(255,255,255,0) 60%)"></div>
+<p aria-hidden="true" style="position: relative; margin: 0; font-size: 128px; line-height: 128px; font-weight: 600; letter-spacing: -0.04em; color: rgba(255,255,255,0.12)">404</p>
+<h1 class="h3" style="position: relative; margin: 24px 0 0; color: #FFFFFF">This street is not on our map.</h1>
+<p style="position: relative; margin: 12px 0 0; max-width: 480px; font-size: 16px; line-height: 24px; color: #A3A3A3">The page you asked for has moved or never existed. Pick a destination below and we will take you there.</p>
+<div style="position: relative; margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center"><a class="btn" href="Main.dc.html" style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 16px; border-radius: 12px; background: #FFFFFF; color: #041F3C; border: 1px solid #E4E8EE; text-decoration: none; font-size: 16px; line-height: 24px; font-weight: 600"><svg width="20" height="20" viewBox="0 0 256 256" fill="#041F3C" aria-hidden="true" style="flex: none"><path d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"/></svg>Back home</a><a class="btn" href="Area.dc.html" style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 16px; border-radius: 12px; background: transparent; color: #FFFFFF; border: 1px solid #3A5373; text-decoration: none; font-size: 16px; line-height: 24px; font-weight: 600"><svg width="20" height="20" viewBox="0 0 256 256" fill="#FFFFFF" aria-hidden="true" style="flex: none"><path d="M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z"/></svg>See where we operate</a></div>
+</div>
+<div style="margin-top: 80px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 40px"><div><p style="margin: 0 0 16px; font-size: 20px; line-height: 28px; font-weight: 600">For riders</p><div style="display: flex; flex-direction: column; gap: 12px"><a href="https://merus.expo.app" style="font-size: 16px; line-height: 24px; color: #0B1B2E; text-decoration: underline; text-underline-offset: 4px">Book a ride</a><a href="Prices.dc.html" style="font-size: 16px; line-height: 24px; color: #0B1B2E; text-decoration: underline; text-underline-offset: 4px">How we charge</a><a href="Ride.dc.html" style="font-size: 16px; line-height: 24px; color: #0B1B2E; text-decoration: underline; text-underline-offset: 4px">Ride with MERUS</a></div></div><div><p style="margin: 0 0 16px; font-size: 20px; line-height: 28px; font-weight: 600">For senders</p><div style="display: flex; flex-direction: column; gap: 12px"><a href="Send.dc.html" style="font-size: 16px; line-height: 24px; color: #0B1B2E; text-decoration: underline; text-underline-offset: 4px">Send a parcel</a><a href="Send.dc.html" style="font-size: 16px; line-height: 24px; color: #0B1B2E; text-decoration: underline; text-underline-offset: 4px">Delivery code</a><a href="Send.dc.html" style="font-size: 16px; line-height: 24px; color: #0B1B2E; text-decoration: underline; text-underline-offset: 4px">Parcel sizes</a></div></div><div><p style="margin: 0 0 16px; font-size: 20px; line-height: 28px; font-weight: 600">For drivers</p><div style="display: flex; flex-direction: column; gap: 12px"><a href="Drive.dc.html" style="font-size: 16px; line-height: 24px; color: #0B1B2E; text-decoration: underline; text-underline-offset: 4px">Start driving</a><a href="Drive.dc.html" style="font-size: 16px; line-height: 24px; color: #0B1B2E; text-decoration: underline; text-underline-offset: 4px">What you need</a><a href="Drive.dc.html" style="font-size: 16px; line-height: 24px; color: #0B1B2E; text-decoration: underline; text-underline-offset: 4px">Earnings</a></div></div><div><p style="margin: 0 0 16px; font-size: 20px; line-height: 28px; font-weight: 600">More links</p><div style="display: flex; flex-direction: column; gap: 12px"><a href="Business.dc.html" style="font-size: 16px; line-height: 24px; color: #0B1B2E; text-decoration: underline; text-underline-offset: 4px">MERUS for business</a><a href="Business.dc.html#api" style="font-size: 16px; line-height: 24px; color: #0B1B2E; text-decoration: underline; text-underline-offset: 4px">Business API docs</a><a href="About.dc.html" style="font-size: 16px; line-height: 24px; color: #0B1B2E; text-decoration: underline; text-underline-offset: 4px">About us</a></div></div></div>
+</div>
+</section>
+</main>
+<dc-import name="Footer" hint-size="100%,640px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1800}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Vendored beUI components.
+    "components/motion/**",
+    "components/kokonutui/**",
   ]),
 ]);
 

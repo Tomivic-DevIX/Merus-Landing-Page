@@ -1,0 +1,21 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="320" height="52" viewBox="0 0 320 52" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Union">
+<use xlink:href="#stroke0_0_215" fill="#FF4929"/>
+<use xlink:href="#stroke0_0_215" fill="url(#paint0_linear_0_215)" fill-opacity="0.15"/>
+<mask id="stroke1_0_215" fill="white">
+<use xlink:href="#stroke0_0_215"/>
+</mask>
+<path d="M26 0C11.6406 0 0 11.6406 0 26C0 40.3594 11.6406 52 26 52H242C252.031 52 260.735 46.3196 265.071 38H270.929C275.265 46.3196 283.969 52 294 52C308.359 52 320 40.3594 320 26C320 11.6406 308.359 0 294 0C283.184 0 273.911 6.60419 269.993 16H266.007C262.089 6.60419 252.816 0 242 0H26Z" stroke-width="3" stroke="url(#paint1_linear_0_215)" stroke-opacity="0.34" mask="url(#stroke1_0_215)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_215" x1="160" y1="0" x2="160" y2="52" gradientUnits="userSpaceOnUse">
+<stop stop-color="#BEBEBE"/>
+<stop offset="0.84" stop-color="white" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_215" x1="160" y1="0" x2="160" y2="52" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</linearGradient>
+<path id="stroke0_0_215" d="M0 26C0 11.6406 11.6406 0 26 0H242C252.816 0 262.089 6.60419 266.007 16H269.993C273.911 6.60419 283.184 0 294 0C308.359 0 320 11.6406 320 26C320 40.3594 308.359 52 294 52C283.969 52 275.265 46.3196 270.929 38H265.071C260.735 46.3196 252.031 52 242 52H26C11.6406 52 0 40.3594 0 26Z" fill-rule="evenodd" clip-rule="evenodd"/>
+</defs>
+</svg>
