@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion, useInView } from "motion/react";
 import { ArrowUpRight, Code, Lightning, Play, X } from "@phosphor-icons/react";
 
 import { ParticleMorph } from "@/components/motion/particle-morph";
@@ -49,13 +49,15 @@ function JoinedButton({ href, children }: { href: string; children: React.ReactN
 function Lights() {
   const reduce = useReducedMotion();
   const [on, setOn] = useState(4);
+  const self = useRef<HTMLDivElement>(null);
+  const seen = useInView(self);
   useEffect(() => {
-    if (reduce) return;
-    const id = window.setInterval(() => setOn((n) => (n + 1) % 6), 1400);
+    if (reduce || !seen) return;
+    const id = window.setInterval(() => !document.hidden && setOn((n) => (n + 1) % 6), 1400);
     return () => window.clearInterval(id);
-  }, [reduce]);
+  }, [reduce, seen]);
   return (
-    <div aria-hidden className={cn(CARD, "grid w-[70px] grid-cols-2 place-items-center px-4 py-2")}>
+    <div ref={self} aria-hidden className={cn(CARD, "grid w-[70px] grid-cols-2 place-items-center px-4 py-2")}>
       {Array.from({ length: 6 }).map((_, i) => (
         <span
           key={i}
@@ -74,15 +76,17 @@ function GoCard() {
   const reduce = useReducedMotion();
   const [i, setI] = useState(0);
   const [picked, setPicked] = useState(false);
+  const self = useRef<HTMLDivElement>(null);
+  const seen = useInView(self);
   useEffect(() => {
-    if (reduce || picked) return;
-    const id = window.setInterval(() => setI((n) => (n + 1) % GO.length), 2600);
+    if (reduce || picked || !seen) return;
+    const id = window.setInterval(() => !document.hidden && setI((n) => (n + 1) % GO.length), 2600);
     return () => window.clearInterval(id);
-  }, [reduce, picked]);
+  }, [reduce, picked, seen]);
   const cur = GO[i];
   const { href } = useLocale();
   return (
-    <div className={cn(CARD, "flex h-[var(--row)] w-[86%] flex-none snap-center flex-col gap-2 px-[17px] py-4 md:w-auto")}>
+    <div ref={self} className={cn(CARD, "flex h-[var(--row)] w-[86%] flex-none snap-center flex-col gap-2 px-[17px] py-4 md:w-auto")}>
       <div className="flex items-start gap-2.5">
         <Lightning size={22} weight="duotone" className="mt-0.5 flex-none text-ember" aria-hidden />
         <div className="min-w-0 flex-1">

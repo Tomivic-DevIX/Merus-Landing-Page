@@ -187,7 +187,8 @@ export function useBend(
     bezel,
     depth,
     dispersion = 0.06,
-  }: { radius: number; bezel: number; depth: number; dispersion?: number }
+    enabled = true,
+  }: { radius: number; bezel: number; depth: number; dispersion?: number; enabled?: boolean }
 ) {
   const id = `glass-${useId().replace(UNSAFE_ID_RE, "")}`;
   const supported = useSyncExternalStore(
@@ -199,10 +200,10 @@ export function useBend(
   const [pieces, setPieces] = useState<Record<Piece, string> | null>(null);
 
   useEffect(() => {
-    if (supported) {
+    if (supported && enabled) {
       setPieces(drawPieces(radius, Math.min(bezel, radius)));
     }
-  }, [supported, radius, bezel]);
+  }, [supported, enabled, radius, bezel]);
 
   useEffect(() => {
     const element = target.current;

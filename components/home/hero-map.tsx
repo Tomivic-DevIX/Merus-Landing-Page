@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import "mapbox-gl/dist/mapbox-gl.css";
 
+import { isLowEnd, runWhileVisible } from "@/lib/loop";
 import { MapReveal } from "@/components/site/map-reveal";
 import { cn } from "@/lib/utils";
 
@@ -36,6 +37,7 @@ function bearing(a: [number, number], b: [number, number]) {
  */
 export function HeroMap({ className, anchor }: { className?: string; anchor?: { x: number; y: number; hide?: boolean } | null }) {
   const box = useRef<HTMLDivElement>(null);
+  const rider = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
   // Where on screen the rider sits, measured by the hero: the middle of the open gap between the words and the cards.
   const spot = useRef(anchor);
@@ -49,7 +51,6 @@ export function HeroMap({ className, anchor }: { className?: string; anchor?: { 
     const el = box.current;
     if (!el || !TOKEN) return;
     let gone = false;
-    let raf = 0;
     let instance: { remove: () => void } | null = null;
     let unwatch = () => {};
 
@@ -71,12 +72,13 @@ export function HeroMap({ className, anchor }: { className?: string; anchor?: { 
       const headingAt = (d: number) => bearing(at(Math.max(0, d - 40)).p, at(Math.min(total, d + 120)).p);
 
       const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const low = isLowEnd();
       let map: mapboxgl.Map;
       try {
         map = new mapboxgl.Map({
           container: el,
           style: "mapbox://styles/mapbox/standard",
-          config: { basemap: { lightPreset: "night", showPointOfInterestLabels: false, showTransitLabels: false, showPlaceLabels: true, showRoadLabels: true } },
+          config: { basemap: { lightPreset: "night", showPointOfInterestLabels: false, showTransitLabels: false, showPlaceLabels: true, showRoadLabels: true, ...(low ? { show3dObjects: false } : {}) } },
           center: path[0],
           zoom: 16,
           pitch: 70,
@@ -85,7 +87,8 @@ export function HeroMap({ className, anchor }: { className?: string; anchor?: { 
           attributionControl: false,
           logoPosition: "bottom-left",
           fadeDuration: 0,
-          antialias: true,
+          antialias: !low,
+          maxTileCacheSize: 60,
         });
       } catch {
         return;
@@ -134,58 +137,56 @@ export function HeroMap({ className, anchor }: { className?: string; anchor?: { 
         });
         setReady(true);
 
+        // Put the rider exactly on its point of the route, turned the way the road runs on screen.
+        let here = at(0).p;
+        let tilt = 0;
+        const place = () => {
+          const r = rider.current;
+          if (!r) return;
+          const q = map.project(here);
+          r.style.transform = `translate3d(${q.x}px, ${q.y}px, 0) translate(-50%, -92%) rotate(${tilt}deg)`;
+        };
+        map.on("resize", place);
+        place();
+
         if (still) {
-          map.jumpTo({ center: at(total * 0.45).p, bearing: headingAt(total * 0.45), zoom: 17, pitch: 58 });
+          const d = total * 0.45;
+          here = at(d).p;
+          map.jumpTo({ center: here, bearing: headingAt(d), zoom: 17, pitch: 58 });
+          place();
           return;
         }
 
-        let start = performance.now();
-        let prev = start;
-        let shown = true;
+        let t = 0;
         let heading = headingAt(0);
-        const tick = (now: number) => {
-          raf = requestAnimationFrame(tick);
-          const dt = Math.min(0.05, (now - prev) / 1000);
-          prev = now;
-          if (!shown) {
-            start += dt * 1000;
-            return;
-          }
-          let t = now - start;
-          if (t >= DRIVE_MS) {
-            start = now;
-            t = 0;
-          }
-          // A steady pace, with a gentle start and stop at the pins.
-          const f = t / DRIVE_MS;
-          const d = total * f;
-          const { p } = at(d);
+        let spare = 0;
+        unwatch = runWhileVisible(el, (dt) => {
+          // At most about 60 moves a second, even on fast screens: smooth, and half the work at 120 Hz.
+          spare += dt;
+          if (spare < 15) return;
+          const step = spare;
+          spare = 0;
+          t = (t + step) % DRIVE_MS;
+          const d = total * (t / DRIVE_MS);
+          here = at(d).p;
           // Fade out just before B, and back in at A.
-          const fade = Math.min(1, t / FADE_MS, (DRIVE_MS - t) / FADE_MS);
-          el.style.opacity = String(Math.max(0, fade));
+          const fade = String(Math.max(0, Math.min(1, t / FADE_MS, (DRIVE_MS - t) / FADE_MS)));
+          el.style.opacity = fade;
+          if (rider.current) rider.current.style.opacity = fade;
           const target = headingAt(d);
-          const diff = ((target - heading + 540) % 360) - 180;
           // A steady turning rate, whatever the frame rate.
-          heading += diff * (1 - Math.exp(-dt / 0.6));
+          heading += (((target - heading + 540) % 360) - 180) * (1 - Math.exp(-step / 450));
           // The road runs up the screen and the rider rides away along it, the way the app shows a trip.
-          map.jumpTo({ center: p, bearing: heading, pitch: 58, zoom: 17 });
-        };
-        raf = requestAnimationFrame(tick);
-
-        const io = new IntersectionObserver(([e]) => (shown = e.isIntersecting && !document.hidden));
-        io.observe(el);
-        const vis = () => (shown = !document.hidden);
-        document.addEventListener("visibilitychange", vis);
-        unwatch = () => {
-          io.disconnect();
-          document.removeEventListener("visibilitychange", vis);
-        };
+          map.jumpTo({ center: here, bearing: heading, pitch: 58, zoom: 17 });
+          const road = bearing(at(Math.max(0, d - 8)).p, at(Math.min(total, d + 12)).p);
+          tilt = Math.max(-30, Math.min(30, ((road - heading + 540) % 360) - 180));
+          place();
+        });
       });
     });
 
     return () => {
       gone = true;
-      cancelAnimationFrame(raf);
       unwatch();
       instance?.remove();
     };
@@ -197,14 +198,14 @@ export function HeroMap({ className, anchor }: { className?: string; anchor?: { 
     <div aria-hidden className={className}>
       <MapReveal ready={ready} tone="night">
         <div ref={box} className="size-full" />
+        {/* The rider is placed on its point of the route every frame, so it always sits on the line. */}
+        <div className={cn("pointer-events-none absolute left-0 top-0 origin-[50%_92%] transition-opacity duration-300 ease-out will-change-transform", anchor?.hide && "!opacity-0")}>
+          <div ref={rider} className="origin-[50%_92%]">
+            <span className="absolute bottom-[2%] left-1/2 h-3 w-9 -translate-x-1/2 rounded-[50%] bg-black/55 blur-[3px]" />
+            <Image src="/img/app/bike-rear.png" alt="" width={224} height={480} priority className="relative h-auto w-9 md:w-10" />
+          </div>
+        </div>
       </MapReveal>
-      {/* The rider stays at the centre of the view, on the route, while the map moves under it, so it never lags. */}
-      <div
-        className={cn("pointer-events-none absolute -translate-x-1/2 -translate-y-[92%] transition-[top,left,opacity] duration-300 ease-out", anchor?.hide && "opacity-0", anchor ? "" : "left-1/2 top-[64.5%] min-[900px]:left-[75%] min-[900px]:top-[58%]")}
-        style={anchor ? { left: `${anchor.x * 100}%`, top: `${anchor.y * 100}%` } : undefined}>
-        <span className="absolute bottom-[2%] left-1/2 h-3 w-9 -translate-x-1/2 rounded-[50%] bg-black/55 blur-[3px]" />
-        <Image src="/img/app/bike-rear.png" alt="" width={224} height={480} priority className="relative h-auto w-9 md:w-10" />
-      </div>
     </div>
   );
 }

@@ -86,13 +86,9 @@ export function Bento() {
 
         {/* Navy: share the trip. */}
         <div className="relative flex min-h-[320px] flex-col justify-end overflow-hidden rounded-[28px] bg-navy p-6 text-white md:p-8 lg:min-h-0">
-          <motion.div
-            aria-hidden
-            className="absolute left-6 top-6 md:left-8 md:top-8"
-            animate={reduce ? undefined : { y: [0, -6, 0], rotate: [-6, -2, -6] }}
-            transition={{ duration: 5, ease: "easeInOut", repeat: Infinity }}>
+          <div aria-hidden className="absolute left-6 top-6 -rotate-6 md:left-8 md:top-8">
             <Image src="/img/3d/taxi-pin.png" alt="" width={120} height={120} className="h-auto w-24 drop-shadow-[0_16px_24px_rgba(0,0,0,0.35)] md:w-28" />
-          </motion.div>
+          </div>
           <h3 className="heading-5 md:heading-4">Let your family follow along</h3>
           <p className="body-5 mt-2 max-w-[320px] text-mist">Share a live link to your trip so the people you choose can watch it until you arrive.</p>
         </div>

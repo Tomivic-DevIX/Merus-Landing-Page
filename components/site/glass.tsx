@@ -1,15 +1,24 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useSyncExternalStore } from "react";
 
 import { RIM, useBend } from "@/components/kokonutui/liquid-glass-button";
 import { GLASS, type GlassTone } from "@/lib/glass";
+import { isLowEnd } from "@/lib/loop";
 import { cn } from "@/lib/utils";
 
-/** Fills its parent (which must be relative, rounded and have the `group` class). */
-export function GlassSurface({ tone = "light", radius = 24 }: { tone?: GlassTone; radius?: number }) {
+const never = () => () => {};
+const onServer = () => true;
+
+/**
+ * Fills its parent (which must be relative, rounded and have the `group` class).
+ * Set `bend` to false where the glass sits over something that moves all the
+ * time, like the sticky header: it stays frosted glass, without the bending.
+ */
+export function GlassSurface({ tone = "light", radius = 24, bend = true }: { tone?: GlassTone; radius?: number; bend?: boolean }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const { filter, url } = useBend(ref, { radius, bezel: Math.min(18, radius), depth: 22 });
+  const low = useSyncExternalStore(never, isLowEnd, onServer);
+  const { filter, url } = useBend(ref, { radius, bezel: Math.min(18, radius), depth: 22, enabled: bend && !low });
   const t = GLASS[tone];
   const backdropFilter = url ? `blur(3px) ${url} saturate(1.5)` : "blur(12px) saturate(1.6)";
   return (

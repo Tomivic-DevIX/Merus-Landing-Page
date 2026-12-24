@@ -4,6 +4,8 @@ import { Geist_Mono, Manrope } from "next/font/google";
 import { AreaProvider } from "@/components/site/area-context";
 import { SiteFooter } from "@/components/site/footer";
 import { FooterGate } from "@/components/site/footer-gate";
+import { SmoothScroll } from "@/components/site/smooth-scroll";
+import { CookieNotice } from "@/components/site/cookie-notice";
 import { AreaStrip } from "@/components/site/marquees";
 import { Navbar } from "@/components/site/navbar";
 import { QuickActions } from "@/components/site/quick-actions";
@@ -50,7 +52,9 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
               <SiteFooter />
             </FooterGate>
             <QuickActions />
+            <SmoothScroll />
             <WelcomeModal />
+            <CookieNotice />
           </AreaProvider>
         </LocaleProvider>
       </body>

@@ -8,6 +8,7 @@ import "mapbox-gl/dist/mapbox-gl.css";
 
 import { decode, follow, STADIUM_TO_SABO, turn, type LngLat } from "@/lib/route";
 import LiquidGlassButton, { type LiquidGlassAction } from "@/components/kokonutui/liquid-glass-button";
+import { isLowEnd, runWhileVisible } from "@/lib/loop";
 import { MapReveal } from "@/components/site/map-reveal";
 import { cn } from "@/lib/utils";
 
@@ -66,6 +67,7 @@ function leg(t: number, T: number, L: number) {
 function TripMap({ mode, onLive, className }: { mode: Mode; onLive: (l: Live) => void; className?: string }) {
   const wrap = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLDivElement>(null);
+  const car = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
   const report = useRef(onLive);
   useEffect(() => {
@@ -77,9 +79,8 @@ function TripMap({ mode, onLive, className }: { mode: Mode; onLive: (l: Live) =>
     const outer = wrap.current;
     if (!el || !outer || !TOKEN) return;
     let gone = false;
-    let raf = 0;
     let instance: { remove: () => void } | null = null;
-    let io: IntersectionObserver | null = null;
+    let stop = () => {};
 
     // Load only when the section comes near the screen.
     const near = new IntersectionObserver(
@@ -105,11 +106,12 @@ function TripMap({ mode, onLive, className }: { mode: Mode; onLive: (l: Live) =>
             return pts;
           };
           const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          const low = isLowEnd();
 
           const map = new mapboxgl.Map({
             container: el,
             style: "mapbox://styles/mapbox/standard",
-            config: { basemap: { lightPreset: "day", showPointOfInterestLabels: true, showTransitLabels: false } },
+            config: { basemap: { lightPreset: "day", showPointOfInterestLabels: true, showTransitLabels: false, ...(low ? { show3dObjects: false } : {}) } },
             center: route.at(dStart),
             zoom: 16.4,
             pitch: 52,
@@ -117,7 +119,8 @@ function TripMap({ mode, onLive, className }: { mode: Mode; onLive: (l: Live) =>
             interactive: false,
             attributionControl: false,
             fadeDuration: 0,
-            antialias: true,
+            antialias: !low,
+            maxTileCacheSize: 60,
           });
           instance = map;
           map.addControl(new mapboxgl.AttributionControl({ compact: true }), "bottom-right");
@@ -165,47 +168,57 @@ function TripMap({ mode, onLive, className }: { mode: Mode; onLive: (l: Live) =>
               return { d: route.total, live: { phase: "arrived", left: 0, mins: 0, progress: 1 } };
             };
 
+            // Put the vehicle exactly on its point of the route, turned the way the road runs on screen.
+            let here = route.at(dStart);
+            let tilt = 0;
+            const place = () => {
+              const c = car.current;
+              if (!c) return;
+              const q = map.project(here);
+              c.style.transform = `translate3d(${q.x}px, ${q.y}px, 0) translate(-50%, -88%) rotate(${tilt}deg)`;
+            };
+            map.on("resize", place);
+            place();
+
             if (still) {
               const s = state(comeMs + PICKUP_MS + tripMs * 0.4);
-              map.jumpTo({ center: route.at(s.d), bearing: route.heading(s.d) });
+              here = route.at(s.d);
+              map.jumpTo({ center: here, bearing: route.heading(s.d) });
+              place();
               report.current(s.live);
               return;
             }
 
-            let start = performance.now();
-            let prev = start;
-            let shown = true;
+            let t = 0;
+            let spare = 0;
             let heading = route.heading(dStart);
-            let last = 0;
+            let last = -1e9;
             let phase: Phase | null = null;
-            const tick = (now: number) => {
-              raf = requestAnimationFrame(tick);
-              const dt = Math.min(0.05, (now - prev) / 1000);
-              prev = now;
-              if (!shown) {
-                start += dt * 1000;
-                return;
-              }
-              let t = now - start;
-              if (t >= LOOP) {
-                start = now;
-                t = 0;
-              }
+            stop = runWhileVisible(outer, (dt, now) => {
+              // At most about 60 moves a second, even on fast screens.
+              spare += dt;
+              if (spare < 15) return;
+              const step = spare;
+              spare = 0;
+              t = (t + step) % LOOP;
               const s = state(t);
+              here = route.at(s.d);
               // Turn toward the road ahead at a steady rate, whatever the frame rate.
-              heading = turn(heading, route.heading(s.d, 25, 80), 1 - Math.exp(-dt / 0.45));
-              map.jumpTo({ center: route.at(s.d), bearing: heading });
-              el.style.opacity = String(Math.max(0, Math.min(1, t / FADE_MS, (LOOP - t) / FADE_MS)));
+              heading = turn(heading, route.heading(s.d, 25, 80), 1 - Math.exp(-step / 450));
+              map.jumpTo({ center: here, bearing: heading });
+              const road = route.heading(s.d, 6, 10);
+              tilt = Math.max(-30, Math.min(30, ((road - heading + 540) % 360) - 180));
+              place();
+              const fade = String(Math.max(0, Math.min(1, t / FADE_MS, (LOOP - t) / FADE_MS)));
+              el.style.opacity = fade;
+              if (car.current) car.current.style.opacity = fade;
 
               if (s.live.phase !== phase || now - last > 500) {
                 phase = s.live.phase;
                 last = now;
                 report.current(s.live);
               }
-            };
-            raf = requestAnimationFrame(tick);
-            io = new IntersectionObserver(([x]) => (shown = x.isIntersecting && !document.hidden));
-            io.observe(outer);
+            }, "0px");
           });
         });
       },
@@ -216,8 +229,7 @@ function TripMap({ mode, onLive, className }: { mode: Mode; onLive: (l: Live) =>
     return () => {
       gone = true;
       near.disconnect();
-      io?.disconnect();
-      cancelAnimationFrame(raf);
+      stop();
       instance?.remove();
     };
   }, []);
@@ -227,16 +239,16 @@ function TripMap({ mode, onLive, className }: { mode: Mode; onLive: (l: Live) =>
     <div ref={wrap} className={cn("absolute inset-0 overflow-hidden bg-[#dbe6f2]", className)}>
       <MapReveal ready={ready}>
         <div ref={box} className="size-full" />
+        {/* The vehicle is placed on its point of the route every frame, so it always sits on the line. */}
+        <div ref={car} className="pointer-events-none absolute left-0 top-0 origin-[50%_88%] will-change-transform">
+          <span className="absolute bottom-[3%] left-1/2 h-2.5 w-[115%] -translate-x-1/2 rounded-[50%] bg-[#041f3c]/30 blur-[3px]" />
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div key={mode} initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }} transition={{ duration: 0.25, ease: EASE }}>
+              <Image src={v.src} alt="" width={v.w} height={v.h} className={cn("relative h-auto", v.size)} />
+            </motion.div>
+          </AnimatePresence>
+        </div>
       </MapReveal>
-      {/* The vehicle stays at the centre of the view, on the route; the map moves under it. */}
-      <div className="pointer-events-none absolute left-1/2 top-[79%] -translate-x-1/2 -translate-y-[90%] md:left-[calc(50%+180px)] md:top-[65%]">
-        <span className="absolute bottom-[3%] left-1/2 h-2.5 w-[115%] -translate-x-1/2 rounded-[50%] bg-[#041f3c]/30 blur-[3px]" />
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div key={mode} initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }} transition={{ duration: 0.25, ease: EASE }}>
-            <Image src={v.src} alt="" width={v.w} height={v.h} className={cn("relative h-auto", v.size)} />
-          </motion.div>
-        </AnimatePresence>
-      </div>
     </div>
   );
 }

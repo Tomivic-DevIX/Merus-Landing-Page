@@ -1,37 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MERUS website
 
-## Getting Started
+The public website for MERUS: rides by car and parcels by bike or car, in one app.
 
-First, run the development server:
+Built with Next.js 16 (App Router), Tailwind CSS 4, Motion and Mapbox GL.
+
+## Run it
 
 ```bash
+npm install
+cp .env.example .env.local   # then fill in the keys
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. Pages live under `/{region}/{lang}`, for example `/ng/en`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `npm run dev` starts the dev server
+- `npm run build` makes a production build
+- `npm run lint` checks the code
 
-## Learn More
+## Where things are
 
-To learn more about Next.js, take a look at the following resources:
+- `app/[region]/[lang]` holds the pages: home, ride, send, business, drive, prices, about, get app and the legal pages
+- `components/home` holds the home page sections, including the maps
+- `components/site` holds shared parts: header, footer, glass buttons, welcome and cookie notices
+- `components/motion` and `components/kokonutui` hold vendored animation components
+- `lib` holds data, routes, locales and helpers
+- `public/img` holds images and 3D icons
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Notes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-# Merus-Landing-Page
+- Service areas come from the MERUS API, so the site shows only places that are live.
+- The maps load only when their section comes near the screen and pause when they are off screen.
+- `.env.local` is never committed. See `.env.example` for the keys.

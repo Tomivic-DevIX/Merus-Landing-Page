@@ -182,12 +182,12 @@ export function Navbar() {
               <LanguageMenu />
             </div>
             <Link href={GET_APP} className={cn(glassClass("smoke", "sm"), "hidden xl:inline-flex")}>
-              <GlassSurface tone="smoke" radius={20} />
+              <GlassSurface tone="smoke" radius={20} bend={false} />
               <DownloadSimple size={16} weight="bold" aria-hidden />
               Download app
             </Link>
             <a href={WEB_APP_URL} className={cn(glassClass("ember", "sm"), "hidden sm:inline-flex")}>
-              <GlassSurface tone="ember" radius={20} />
+              <GlassSurface tone="ember" radius={20} bend={false} />
               {t("cta.webapp")}
             </a>
             <button

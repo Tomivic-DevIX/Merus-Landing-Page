@@ -8,6 +8,7 @@ import { CaretRight } from "@phosphor-icons/react";
 import { Marquee } from "@/components/motion/marquee";
 import type { ServiceArea } from "@/lib/area-types";
 import { useT } from "@/lib/locale";
+import { runWhileVisible } from "@/lib/loop";
 import { cn } from "@/lib/utils";
 import { useAreas } from "./area-context";
 
@@ -151,9 +152,7 @@ function CurveMarquee() {
     const total = widths.reduce((a, b) => a + b, 0);
     const arc = (x: number) => 30 + sag * Math.sin(Math.PI * Math.min(1, Math.max(0, x / w)));
     const slope = (x: number) => (sag * Math.PI * Math.cos((Math.PI * x) / w)) / w;
-    let raf = 0;
     let off = 0;
-    let last = performance.now();
     const place = () => {
       kids.forEach((k, i) => {
         let x = (((starts[i] - off) % total) + total) % total;
@@ -163,15 +162,12 @@ function CurveMarquee() {
         k.style.transform = `translate3d(${x}px, ${arc(mid) - 22}px, 0) rotate(${deg}deg)`;
       });
     };
-    const tick = (now: number) => {
-      off += (now - last) * 0.045;
-      last = now;
-      place();
-      raf = requestAnimationFrame(tick);
-    };
     place();
-    if (!reduce) raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    if (reduce || !box.current) return;
+    return runWhileVisible(box.current, (dt) => {
+      off += dt * 0.045;
+      place();
+    });
   }, [w, reduce, areas.length]);
 
 
@@ -334,9 +330,7 @@ function WaveMarquee() {
   useEffect(() => {
     const el = text.current;
     if (!el || reduce) return;
-    let raf = 0;
     let off = 0;
-    let last = performance.now();
     // Length of one unit on the path.
     const probe = document.createElementNS("http://www.w3.org/2000/svg", "text");
     probe.setAttribute("class", "merus-wave-text");
@@ -344,14 +338,10 @@ function WaveMarquee() {
     el.ownerSVGElement?.appendChild(probe);
     const span = probe.getComputedTextLength() || 600;
     probe.remove();
-    const tick = (now: number) => {
-      off = (off + (now - last) * 0.05) % span;
-      last = now;
+    return runWhileVisible(el.ownerSVGElement ?? el, (dt) => {
+      off = (off + dt * 0.05) % span;
       el.setAttribute("startOffset", String(-off));
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    });
   }, [unit, reduce, w]);
 
   if (!areas.length) return null;
@@ -467,8 +457,6 @@ function WrapMarquee() {
     widths.reduce((acc, w) => (starts.push(acc), acc + w), 0);
     const total = widths.reduce((a, b) => a + b, 0);
     let off = 0;
-    let last = performance.now();
-    let raf = 0;
     const place = () => {
       nodes.forEach((n, i) => {
         let p = (((starts[i] - off) % total) + total) % total;
@@ -485,15 +473,12 @@ function WrapMarquee() {
         }
       });
     };
-    const tick = (now: number) => {
-      off = (off + (now - last) * 0.045) % total;
-      last = now;
-      place();
-      raf = requestAnimationFrame(tick);
-    };
     place();
-    if (!reduce) raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    if (reduce) return;
+    return runWhileVisible(root, (dt) => {
+      off = (off + dt * 0.045) % total;
+      place();
+    });
   }, [box, reduce, all.length]);
 
   if (!areas.length) return null;
