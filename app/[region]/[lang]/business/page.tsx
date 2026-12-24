@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+
+import { share } from "@/lib/og/share";
 import Link from "@/components/site/local-link";
 import { BookOpenText, MapPin, NavigationArrow, Package, Receipt, Storefront, Users, Wallet } from "@phosphor-icons/react/dist/ssr";
 
@@ -7,10 +9,7 @@ import { Device } from "@/components/site/device";
 import { ButtonLink, Eyebrow, Phone, Placeholder, Section } from "@/components/site/ui";
 import { DOCS_URL, GET_APP } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "MERUS for business",
-  description: "Deliveries for shops, kitchens and brands, paid from one business wallet. Plus docs for connecting your own systems.",
-};
+export const metadata: Metadata = share("MERUS for business", "Deliveries for shops, kitchens and brands, paid from one business wallet. Plus docs for connecting your own systems.");
 
 const open = (
   <ButtonLink href={GET_APP} icon={<Storefront size={20} aria-hidden />}>

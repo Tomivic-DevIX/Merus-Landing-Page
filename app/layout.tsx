@@ -27,10 +27,10 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "MERUS",
     title: "MERUS: rides and parcels in one app",
-    description: "Book a ride, send a parcel and pay from one wallet. See the price before you book.",
-    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "MERUS: rides and parcels in one app" }],
+    locale: "en_NG",
+    description: "Book a car ride, send a parcel by bike or car, and pay from one wallet. See the price before you book.",
   },
-  twitter: { card: "summary_large_image", title: "MERUS: rides and parcels in one app", description: "Book a ride, send a parcel and pay from one wallet.", images: ["/og.jpg"] },
+  twitter: { card: "summary_large_image", title: "MERUS: rides and parcels in one app", description: "Book a car ride, send a parcel by bike or car, and pay from one wallet." },
 };
 
 export const viewport: Viewport = { themeColor: "#041f3c" };

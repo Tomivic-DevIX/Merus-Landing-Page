@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+
+import { share } from "@/lib/og/share";
 import { Check, Clock, CreditCard, Lightning, Motorcycle, Phone as PhoneIcon, Receipt, SealCheck, Siren, SteeringWheel, Users, Wallet } from "@phosphor-icons/react/dist/ssr";
 
 import { Benefits, Faq, FinalCta, PageHero, Photo, Steps, VehicleCards } from "@/components/site/blocks";
@@ -7,10 +9,7 @@ import { Device } from "@/components/site/device";
 import { ButtonLink, Eyebrow, Phone, Placeholder, Section, Stores } from "@/components/site/ui";
 import { GET_APP } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Drive with MERUS",
-  description: "Drive a car for rides and parcels, or ride a bike for parcels. Sign up in the app, send your documents and go online once you are approved.",
-};
+export const metadata: Metadata = share("Drive with MERUS", "Drive a car for rides and parcels, or ride a bike for parcels. Sign up in the app, send your documents and go online once you are approved.");
 
 const join = (
   <ButtonLink href={GET_APP} icon={<SteeringWheel size={20} aria-hidden />}>

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+
+import { share } from "@/lib/og/share";
 import { Car, ChatCircle, House, NavigationArrow, Receipt, Users, Wallet } from "@phosphor-icons/react/dist/ssr";
 
 import { Benefits, Faq, FinalCta, PageHero, Photo, Steps, VehicleCards } from "@/components/site/blocks";
@@ -7,10 +9,7 @@ import { ButtonLink, Eyebrow, Phone, Stores } from "@/components/site/ui";
 import { T } from "@/lib/locale";
 import { GET_APP } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Ride",
-  description: "Book a car with MERUS. See the route and the full fare before you confirm, then follow your driver on a live map.",
-};
+export const metadata: Metadata = share("Ride", "Book a car with MERUS. See the route and the full fare before you confirm, then follow your driver on a live map.");
 
 const book = (
   <ButtonLink href={GET_APP} icon={<Car size={20} aria-hidden />}>

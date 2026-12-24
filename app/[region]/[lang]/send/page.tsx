@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+
+import { share } from "@/lib/og/share";
 import { Check, Lock, NavigationArrow, Package, Receipt, Wallet } from "@phosphor-icons/react/dist/ssr";
 
 import { Benefits, Faq, FinalCta, PageHero, Photo, Steps, VehicleCards } from "@/components/site/blocks";
@@ -6,10 +8,7 @@ import { Device } from "@/components/site/device";
 import { ButtonLink, Eyebrow, Phone, Placeholder, Section, Stores } from "@/components/site/ui";
 import { GET_APP } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Send a parcel",
-  description: "Send a parcel to anyone in town with MERUS. Up to 15 kg by bike and 80 kg by car, tracked live and handed over with a code.",
-};
+export const metadata: Metadata = share("Send a parcel", "Send a parcel to anyone in town with MERUS. Up to 15 kg by bike and 80 kg by car, tracked live and handed over with a code.");
 
 const send = (
   <ButtonLink href={GET_APP} icon={<Package size={20} aria-hidden />}>

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+
+import { share } from "@/lib/og/share";
 import Image from "next/image";
 import { Clock, CreditCard, Receipt, Wallet } from "@phosphor-icons/react/dist/ssr";
 
@@ -7,10 +9,7 @@ import { Reveal } from "@/components/site/reveal";
 import { ButtonLink, Eyebrow, Placeholder, Section } from "@/components/site/ui";
 import { GET_APP } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "How we charge",
-  description: "You always see the full MERUS price before you book. Here is what goes into a fare for car rides and parcels.",
-};
+export const metadata: Metadata = share("How we charge", "You always see the full MERUS price before you book. Here is what goes into a fare for car rides and parcels.");
 
 const see = (
   <ButtonLink href={GET_APP} icon={<Receipt size={20} aria-hidden />}>
