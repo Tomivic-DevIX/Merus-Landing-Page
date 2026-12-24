@@ -1,7 +1,14 @@
 /** The page with the stores, the QR code and the web app. App buttons across the site lead here. */
 export const GET_APP = "/get-app";
 export const WEB_APP_URL = process.env.NEXT_PUBLIC_WEB_APP_URL ?? "https://merus.expo.app";
-export const SITE_URL = "https://merusride.com";
+/**
+ * The public address of this site, used for share previews, the sitemap and robots.
+ * Set NEXT_PUBLIC_SITE_URL. On Vercel it falls back to the project's production address.
+ */
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://merusride.com")
+).replace(/\/+$/, "");
 
 // Store links go live once the listings are public.
 export const APP_STORE_URL = "#app-store";
