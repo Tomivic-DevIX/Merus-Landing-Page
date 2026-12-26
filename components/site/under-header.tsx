@@ -23,8 +23,15 @@ export function UnderHeader({ children, className, label }: { children: ReactNod
       setLift(known);
     };
     measure();
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
+    // A phone's browser bar changes the height as you scroll. Only a new width can move the header.
+    let width = window.innerWidth;
+    const onResize = () => {
+      if (window.innerWidth === width) return;
+      width = window.innerWidth;
+      measure();
+    };
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
   }, []);
   return (
     <section ref={box} aria-label={label} className={cn(className)} style={{ marginTop: -lift, ["--lift" as string]: `${lift}px` }}>

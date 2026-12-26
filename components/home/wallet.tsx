@@ -98,8 +98,8 @@ export function Wallet() {
         {open ? "Tap the wallet to close it" : "Tap your wallet to see your cards"}
       </p>
       {/* Scales down on small phones. */}
-      <div className="relative w-[336px] overflow-hidden [--s:0.8] sm:w-[420px] sm:[--s:1]" style={{ height: `calc(${open ? 394 : 258}px * var(--s))` }}>
-        <motion.div className="absolute left-0 top-0 h-full w-[420px] origin-top-left scale-[0.8] sm:scale-100" animate={{ height: open ? 394 : 258 }} transition={reduce ? { duration: 0 } : SPRING}>
+      <div className="relative w-[336px] overflow-hidden [--s:0.8] max-[367px]:w-[278px] max-[367px]:[--s:0.66] sm:w-[420px] sm:[--s:1]" style={{ height: `calc(${open ? 394 : 258}px * var(--s))` }}>
+        <motion.div className="absolute left-0 top-0 h-full w-[420px] origin-top-left scale-[0.8] max-[367px]:scale-[0.66] sm:scale-100" animate={{ height: open ? 394 : 258 }} transition={reduce ? { duration: 0 } : SPRING}>
           <AnimatePresence initial={false} mode="popLayout">
             {open ? (
               <motion.div

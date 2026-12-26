@@ -6,6 +6,7 @@ import { Check } from "@phosphor-icons/react/dist/ssr";
 import { cn } from "@/lib/utils";
 import { FaqList } from "./faq-list";
 import { Reveal } from "./reveal";
+import { StepDown, StepInk } from "./step-ink";
 import { Tagline } from "./tagline";
 import { Eyebrow, Section, Stores } from "./ui";
 import { WhyCards, type WhyItem } from "./why-cards";
@@ -99,17 +100,19 @@ export function Steps({ title, items, eyebrow = "How it works", className, note,
         </div>
         {note ? <p className="body-3 max-w-[400px] text-slate">{note}</p> : null}
       </div>
-      <div className="mt-12 grid gap-6 lg:grid-cols-3">
+      <div className="mt-12 grid gap-16 lg:grid-cols-3 lg:gap-6">
         {items.map((s, i) => (
-          <Reveal key={s.title} delay={i * 0.06}>
-            <div className="flex h-full flex-col gap-8 overflow-hidden rounded-3xl bg-white px-8 pt-8">
+          <Reveal key={s.title} delay={i * 0.06} className="relative h-full" >
+            <div className="flex h-full flex-col gap-8 rounded-3xl bg-white px-8 pt-8">
               <div>
-                <span className="caption-3 flex size-8 items-center justify-center rounded-full bg-navy font-mono text-white">{i + 1}</span>
+                <StepInk n={(i + 1) as 1 | 2 | 3} last={i === items.length - 1} />
+                <span className="sr-only">Step {i + 1}</span>
                 <p className="title-1 mt-4 text-ink">{s.title}</p>
                 <p className="body-3 mt-2 text-slate">{s.body}</p>
               </div>
-              <div className={cn("mt-auto flex justify-center", full ? "pb-8" : "h-[360px] items-start overflow-hidden")}>{s.media}</div>
+              <div className={cn("mt-auto flex justify-center", full ? "pb-8" : "h-[360px] items-start overflow-hidden rounded-b-3xl")}>{s.media}</div>
             </div>
+            {i < items.length - 1 ? <StepDown n={i} /> : null}
           </Reveal>
         ))}
       </div>

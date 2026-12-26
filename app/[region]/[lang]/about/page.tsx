@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 
 import { share } from "@/lib/og/share";
-import Image from "next/image";
 import Link from "@/components/site/local-link";
 import { Car, Headset, MapPin, Package, Phone, Receipt, ShieldCheck, SteeringWheel, Storefront } from "@phosphor-icons/react/dist/ssr";
 
 import { AreaButton } from "@/components/site/area-context";
 import { FinalCta, PageHero, Photo, TaglineSection } from "@/components/site/blocks";
+import { AreaInk } from "@/components/site/area-ink";
+import { hasAreaMap } from "@/lib/area-frames";
+import { PencilFilter } from "@/components/site/drawn";
 import { Reveal } from "@/components/site/reveal";
 import { ButtonLink, Eyebrow, Placeholder, Section } from "@/components/site/ui";
 import { getServiceAreas } from "@/lib/areas";
@@ -15,7 +17,6 @@ import { GET_APP } from "@/lib/site";
 
 export const metadata: Metadata = share("About", "MERUS brings rides and parcel deliveries together in one app, live in Ilorin and Oyo State.", "about");
 
-const MAPS: Record<string, string> = { ilorin: "/img/maps/area-ilorin.jpg", oyo: "/img/maps/area-oyo.jpg" };
 
 const WAYS = [
   { icon: Car, title: "Ride", body: "Car rides across town.", href: "/ride" },
@@ -59,6 +60,7 @@ export default async function AboutPage() {
         </div>
       </Section>
       <Section id="areas" className="scroll-mt-24 bg-soft">
+        <PencilFilter />
         <Eyebrow>Where we operate</Eyebrow>
         <h2 className="heading-3 max-w-[680px] md:heading-2">Live in {areas.length || 2} places today.</h2>
         <p className="body-3 mt-4 max-w-[560px] text-slate">Our service areas come straight from the MERUS platform, so this list is always current.</p>
@@ -66,9 +68,13 @@ export default async function AboutPage() {
           {areas.map((a, i) => (
             <Reveal key={a.code} delay={i * 0.06}>
               <AreaButton code={a.code} className="group block w-full overflow-hidden rounded-3xl border border-line bg-white text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember">
-                <span className="relative block h-72 bg-[#e8ebef]">
-                  {MAPS[a.code] ? <Image src={MAPS[a.code]} alt={`Map of the ${a.name} service area`} fill sizes="(min-width: 768px) 600px, 100vw" className="object-cover transition-transform duration-500 ease-base group-hover:scale-[1.02]" /> : <MapPin size={48} className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-slate" aria-hidden />}
-                </span>
+                {hasAreaMap(a.code) ? (
+                  <AreaInk code={a.code} name={a.name} order={i} />
+                ) : (
+                  <span className="relative block aspect-[2/1] bg-[#e8ebef]">
+                    <MapPin size={48} className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-slate" aria-hidden />
+                  </span>
+                )}
                 <span className="flex items-center justify-between gap-4 p-6">
                   <span>
                     <span className="heading-5 block text-ink">{a.name}</span>

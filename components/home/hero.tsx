@@ -194,7 +194,6 @@ export function Hero({ areas }: { areas: ServiceArea[] }) {
     const ro = new ResizeObserver(place);
     ro.observe(sec);
     ro.observe(top);
-    // The words and cards move when a phone shows or hides its browser bar.
     if (inner.current) ro.observe(inner.current);
     return () => ro.disconnect();
   }, []);
@@ -215,8 +214,15 @@ export function Hero({ areas }: { areas: ServiceArea[] }) {
       setLift(Math.max(0, Math.round(el.getBoundingClientRect().top + window.scrollY - mt)));
     };
     measure();
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
+    // A phone's browser bar changes the height as you scroll. Only a new width can move the header.
+    let width = window.innerWidth;
+    const onResize = () => {
+      if (window.innerWidth === width) return;
+      width = window.innerWidth;
+      measure();
+    };
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
   }, []);
 
   const rise = (i: number) =>
@@ -237,8 +243,8 @@ export function Hero({ areas }: { areas: ServiceArea[] }) {
       />
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 opacity-[0.05]" style={{ backgroundImage: "url(/img/hero/noise.png)", backgroundSize: "1024px 1024px" }} />
 
-      {/* The map fills the tallest screen; the words and cards keep to the part you can see now. */}
-      <div ref={inner} className="mx-auto flex min-h-[100dvh] w-full max-w-[1180px] flex-none flex-col items-center justify-between gap-4 px-4 pb-3 text-center lg:gap-6 lg:h-[100dvh] lg:min-h-[640px] lg:pb-8" style={{ paddingTop: lift + 20 }}>
+      {/* The map fills the tallest screen, behind the browser bar. The words and cards keep to the shortest one, so they stay above the bar and never move while you scroll. */}
+      <div ref={inner} className="mx-auto flex min-h-[100svh] w-full max-w-[1180px] flex-none flex-col items-center justify-between gap-4 px-4 pb-3 text-center lg:gap-6 lg:h-[100svh] lg:min-h-[640px] lg:pb-8" style={{ paddingTop: lift + 20 }}>
        <div ref={words} className="flex flex-col items-center">
         <motion.h1 {...rise(0)} className="max-w-[900px] text-[clamp(1.7rem,9.2vw,2.6rem)] font-medium sm:text-[clamp(2.4rem,min(6.6vw,8svh),5.125rem)] leading-[1.06] tracking-[-0.035em] text-[#f5f7fa]">
           {t("home.h1a")}

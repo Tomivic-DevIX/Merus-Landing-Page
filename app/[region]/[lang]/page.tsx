@@ -5,6 +5,8 @@ import { Car, Plus, Wallet as WalletIcon } from "@phosphor-icons/react/dist/ssr"
 import { Bento } from "@/components/home/bento";
 import { CodeCheck } from "@/components/home/code-check";
 import { Hero } from "@/components/home/hero";
+import { MoneyInk } from "@/components/home/money-ink";
+import { SafetyInk } from "@/components/home/safety-ink";
 import { LiveMap } from "@/components/home/live-map";
 import { PickupPicker } from "@/components/home/pickup-picker";
 import { ParticleShowcase } from "@/components/home/particle-showcase";
@@ -13,6 +15,7 @@ import { ServicesTabs } from "@/components/home/services-tabs";
 import { Wallet } from "@/components/home/wallet";
 import { Faq, FinalCta, Steps, TaglineSection } from "@/components/site/blocks";
 import { CutoutPhoto, Wave } from "@/components/site/shapes";
+import { PencilFilter } from "@/components/site/drawn";
 import { Reveal } from "@/components/site/reveal";
 import { ButtonLink, Eyebrow, Phone, Section, Stores } from "@/components/site/ui";
 import { getServiceAreas } from "@/lib/areas";
@@ -34,15 +37,16 @@ const MOMENTS = [
 ];
 
 const SAFETY = [
-  { icon: "/img/3d/shield.png", title: "Checked riders", body: "Every rider sends ID, vehicle papers and documents before going online." },
-  { icon: "/img/3d/taxi-pin.png", title: "Trusted contacts", body: "Share your trip so the people you choose can follow along." },
-  { icon: "/img/3d/siren.png", title: "SOS in one tap", body: "Reach help from any trip screen, on every ride and delivery." },
-];
+  { art: "shield", title: "Checked riders", body: "Every rider sends ID, vehicle papers and documents before going online." },
+  { art: "contacts", title: "Trusted contacts", body: "Share your trip so the people you choose can follow along." },
+  { art: "sos", title: "SOS in one tap", body: "Reach help from any trip screen, on every ride and delivery." },
+] as const;
 
 export default async function Home() {
   const areas = await getServiceAreas();
   return (
     <>
+      <PencilFilter />
       <Hero areas={areas} />
 
       <Section>
@@ -192,6 +196,7 @@ export default async function Home() {
             </div>
           </div>
         </div>
+        <MoneyInk className="mt-14" />
       </Section>
 
       <Wave fill="#041F3C" className="bg-white" />
@@ -212,8 +217,8 @@ export default async function Home() {
         <div className="mt-10 grid gap-8 md:grid-cols-3">
           {SAFETY.map((s, i) => (
             <Reveal key={s.title} delay={i * 0.06}>
-              <div className="flex items-start gap-4">
-                <Image src={s.icon} alt="" width={64} height={64} className="size-14 flex-none object-contain" />
+              <div className="flex items-center gap-5 md:flex-col md:items-start md:gap-6">
+                <SafetyInk art={s.art} order={i} />
                 <div>
                   <p className="title-2 text-white">{s.title}</p>
                   <p className="body-6 mt-1 text-mist">{s.body}</p>
@@ -227,9 +232,9 @@ export default async function Home() {
       <Section id="get-app">
         <Eyebrow>Get the app</Eyebrow>
         <h2 className="heading-3 md:heading-2">It is easier in the app.</h2>
-        <div className="mt-12 grid gap-6 lg:grid-cols-2">
+        <div className="mt-12 grid gap-6 *:min-w-0 lg:grid-cols-2">
           <Reveal>
-            <div className="flex h-full flex-col items-center gap-8 rounded-3xl border border-line p-8 xl:flex-row">
+            <div className="flex h-full flex-col items-center gap-8 rounded-3xl border border-line p-5 sm:p-8 xl:flex-row">
               <QrShowcase />
               <div className="flex-1 text-center xl:min-w-[200px] xl:text-left">
                 <p className="heading-5 text-ink">Open MERUS on your phone</p>
@@ -238,7 +243,7 @@ export default async function Home() {
             </div>
           </Reveal>
           <Reveal delay={0.06}>
-            <div className="flex h-full flex-col justify-between gap-8 rounded-3xl bg-soft p-8">
+            <div className="flex h-full flex-col justify-between gap-8 rounded-3xl bg-soft p-5 sm:p-8">
               <div className="[perspective:600px]">
                 <Image
                   src="/img/brand/app-icon.png"

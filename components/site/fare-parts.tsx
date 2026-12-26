@@ -1,11 +1,10 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { useInView } from "motion/react";
 
 import { cn } from "@/lib/utils";
-
-const EASE = [0.45, 0, 0.25, 1] as const;
+import { Drawn, PencilFilter } from "./drawn";
 
 const ZERO = "M44 13C20 10 8 38 10 66C12 95 28 109 46 104C67 98 74 69 70 43C67 23 55 11 36 17";
 const DIGITS = {
@@ -24,30 +23,6 @@ const SKETCH = {
 };
 
 type Part = 1 | 2 | 3;
-
-/** Strokes that draw themselves one after the other, like a pen on paper. */
-function Drawn({ paths, on, delay = 0, width, className, viewBox, rough, stretch }: { paths: readonly string[]; on: boolean; delay?: number; width: number; className?: string; viewBox: string; rough?: boolean; stretch?: boolean }) {
-  const reduce = useReducedMotion();
-  return (
-    <svg aria-hidden viewBox={viewBox} preserveAspectRatio={stretch ? "none" : undefined} fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" className={cn("overflow-visible", className)}>
-      <g filter={rough ? "url(#pencil)" : undefined}>
-        {paths.map((d, i) => {
-          const wait = delay + i * 0.32;
-          return (
-            <motion.path
-              key={d}
-              d={d}
-              strokeWidth={width}
-              initial={reduce ? false : { pathLength: 0, opacity: 0 }}
-              animate={on || reduce ? { pathLength: 1, opacity: 1 } : undefined}
-              transition={{ pathLength: { duration: 0.55, delay: wait, ease: EASE }, opacity: { duration: 0.01, delay: wait } }}
-            />
-          );
-        })}
-      </g>
-    </svg>
-  );
-}
 
 const PARTS: { n: Part; title: string; body: string; tone: string; ink: string }[] = [
   { n: 1, title: "Base fare", body: "A fixed amount that starts every trip.", tone: "bg-[#ffe3cf]", ink: "text-ember-deep" },
@@ -84,13 +59,7 @@ export function FareParts() {
   const on = useInView(foot, { once: true, amount: 0.8 });
   return (
     <div className="mt-12">
-      {/* Roughens the lines a little, so they look like a marker on paper. */}
-      <svg aria-hidden width="0" height="0" className="absolute">
-        <filter id="pencil" x="-10%" y="-10%" width="120%" height="120%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="4" result="grain" />
-          <feDisplacementMap in="SourceGraphic" in2="grain" scale="2" />
-        </filter>
-      </svg>
+      <PencilFilter />
       <ol className="grid gap-5 md:grid-cols-3">
         {PARTS.map((part, i) => (
           <PartCard key={part.n} part={part} i={i} />
