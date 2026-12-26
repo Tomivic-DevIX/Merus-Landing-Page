@@ -308,16 +308,19 @@ const BEZEL = 20;
 const DEPTH = 30;
 
 /** The pane itself, filling its parent. The lit side turns to the pointer. */
-function Pane({ angle }: { angle: ReturnType<typeof useSpring> }) {
+function Pane({ angle, solid }: { angle: ReturnType<typeof useSpring>; solid: boolean }) {
   const ref = useRef<HTMLSpanElement>(null);
   const { filter, url } = useBend(ref, {
     radius: RADIUS,
     bezel: BEZEL,
     depth: DEPTH,
+    enabled: !solid,
   });
   const rim = useTransform(() => rimLight(angle.get()));
   // Without the bend, more blur keeps labels readable over a busy page.
-  const backdropFilter = url
+  const backdropFilter = solid
+    ? undefined
+    : url
     ? `blur(3px) ${url} saturate(1.5)`
     : "blur(12px) saturate(1.7)";
   return (
@@ -325,7 +328,7 @@ function Pane({ angle }: { angle: ReturnType<typeof useSpring> }) {
       {filter}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 rounded-[inherit] bg-white/65 shadow-[0_0_0_0.5px_rgb(0_0_0/0.12),0_1px_2px_rgb(0_0_0/0.06),0_10px_28px_-6px_rgb(0_0_0/0.2),inset_0_-10px_14px_-10px_rgb(0_0_0/0.14),inset_0_0_10px_rgb(0_0_0/0.06)] contrast-more:bg-white dark:bg-neutral-900/60 dark:shadow-[0_0_0_0.5px_rgb(0_0_0/0.6),0_10px_28px_-6px_rgb(0_0_0/0.5),inset_0_-10px_14px_-10px_rgb(255_255_255/0.2),inset_0_0_10px_rgb(255_255_255/0.08)] dark:contrast-more:bg-neutral-950 [@media(prefers-reduced-transparency:reduce)]:bg-white dark:[@media(prefers-reduced-transparency:reduce)]:bg-neutral-900"
+        className={cn("pointer-events-none absolute inset-0 rounded-[inherit] shadow-[0_0_0_0.5px_rgb(0_0_0/0.12),0_1px_2px_rgb(0_0_0/0.06),0_10px_28px_-6px_rgb(0_0_0/0.2),inset_0_-10px_14px_-10px_rgb(0_0_0/0.14),inset_0_0_10px_rgb(0_0_0/0.06)] contrast-more:bg-white dark:bg-neutral-900/60 dark:shadow-[0_0_0_0.5px_rgb(0_0_0/0.6),0_10px_28px_-6px_rgb(0_0_0/0.5),inset_0_-10px_14px_-10px_rgb(255_255_255/0.2),inset_0_0_10px_rgb(255_255_255/0.08)] dark:contrast-more:bg-neutral-950 [@media(prefers-reduced-transparency:reduce)]:bg-white dark:[@media(prefers-reduced-transparency:reduce)]:bg-neutral-900", solid ? "bg-white/90" : "bg-white/65")}
         ref={ref}
         style={{ backdropFilter, WebkitBackdropFilter: backdropFilter }}
       />
@@ -369,6 +372,8 @@ export interface LiquidGlassButtonProps
   actions?: LiquidGlassAction[];
   /** Runs when a row is picked, with that row's id. */
   onSelect?: (id: string) => void;
+  /** Skip the backdrop filter. Use it over something that moves every frame, like a live map. */
+  solid?: boolean;
   /** Which way the button grows. */
   side?: "top" | "bottom";
   /** Which edge stays put while it grows. */
@@ -406,6 +411,7 @@ export default function LiquidGlassButton({
   side = "bottom",
   align = "center",
   menuWidth = 212,
+  solid = false,
   className,
   ...props
 }: LiquidGlassButtonProps) {
@@ -576,7 +582,7 @@ export default function LiquidGlassButton({
         }}
         transition={reduce ? { duration: 0 } : spring}
       >
-        <Pane angle={angle} />
+        <Pane angle={angle} solid={solid} />
 
         <motion.button
           animate={reveal(!open)}

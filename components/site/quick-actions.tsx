@@ -2,12 +2,13 @@
 
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { BookOpenText, Car, Download, Headset, MapPin, Package, Receipt } from "lucide-react";
 
 import { LiquidActionMenu, type LiquidActionItem } from "@/components/motion/liquid-action-menu";
 import { useLocale, useT } from "@/lib/locale";
 import { DOCS_URL, GET_APP, WEB_APP_URL } from "@/lib/site";
+import { cn } from "@/lib/utils";
 import { useAreas } from "./area-context";
 
 /**
@@ -19,6 +20,15 @@ export function QuickActions() {
   const t = useT();
   const { href } = useLocale();
   const { openArea } = useAreas();
+
+  // On phones and tablets it waits until the hero is behind you, so it never covers the cards.
+  const [past, setPast] = useState(false);
+  useEffect(() => {
+    const check = () => setPast(window.scrollY > window.innerHeight * 0.4);
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    return () => window.removeEventListener("scroll", check);
+  }, []);
 
   const items = useMemo<LiquidActionItem[]>(
     () => [
@@ -35,7 +45,10 @@ export function QuickActions() {
 
   return (
     <div
-      className="pointer-events-none fixed right-4 z-30 md:right-6 [&_a]:pointer-events-auto [&_button]:pointer-events-auto"
+      className={cn(
+        "pointer-events-none fixed right-4 z-30 transition-[opacity,visibility] duration-200 ease-out md:right-6 [&_a]:pointer-events-auto [&_button]:pointer-events-auto",
+        !past && "max-lg:invisible max-lg:opacity-0",
+      )}
       style={{ bottom: "max(16px, calc(env(safe-area-inset-bottom) + 12px))" }}>
       <LiquidActionMenu
         items={items}

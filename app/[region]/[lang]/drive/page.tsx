@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
+import { Check, Clock, CreditCard, Motorcycle, Phone as PhoneIcon, Receipt, SealCheck, SteeringWheel, Users } from "@phosphor-icons/react/dist/ssr";
 import { share } from "@/lib/og/share";
-import { Check, Clock, CreditCard, Lightning, Motorcycle, Phone as PhoneIcon, Receipt, SealCheck, Siren, SteeringWheel, Users, Wallet } from "@phosphor-icons/react/dist/ssr";
 
 import { Benefits, Faq, FinalCta, PageHero, Photo, Steps, VehicleCards } from "@/components/site/blocks";
 import { Reveal } from "@/components/site/reveal";
@@ -9,7 +9,7 @@ import { Device } from "@/components/site/device";
 import { ButtonLink, Eyebrow, Phone, Placeholder, Section, Stores } from "@/components/site/ui";
 import { GET_APP } from "@/lib/site";
 
-export const metadata: Metadata = share("Drive with MERUS", "Drive a car for rides and parcels, or ride a bike for parcels. Sign up in the app, send your documents and go online once you are approved.");
+export const metadata: Metadata = share("Drive with MERUS", "Drive a car for rides and parcels, or ride a bike for parcels. Sign up in the app, send your documents and go online once you are approved.", "drive");
 
 const join = (
   <ButtonLink href={GET_APP} icon={<SteeringWheel size={20} aria-hidden />}>
@@ -50,11 +50,11 @@ export default function DrivePage() {
       <Benefits
         title="Tools that work for you."
         items={[
-          { icon: <Lightning size={24} />, title: "Requests near you", body: "Trips and parcels come to your phone when you are online." },
-          { icon: <Clock size={24} />, title: "Your hours", body: "Go online when you want and offline when you are done." },
-          { icon: <SealCheck size={24} />, title: "Daily goals", body: "Set a target for the day and watch your earnings move." },
-          { icon: <Wallet size={24} />, title: "Withdraw your earnings", body: "Move money from your MERUS wallet to your bank." },
-          { icon: <Siren size={24} />, title: "SOS on every trip", body: "Reach help in one tap if something goes wrong." },
+          { art: "bell", title: "Requests near you", body: "Trips and parcels come to your phone when you are online." },
+          { art: "clock", title: "Your hours", body: "Go online when you want and offline when you are done." },
+          { art: "trophy", title: "Daily goals", body: "Set a target for the day and watch your earnings move." },
+          { art: "earnings", title: "Withdraw your earnings", body: "Move money from your MERUS wallet to your bank." },
+          { art: "shield", title: "SOS on every trip", body: "Reach help in one tap if something goes wrong." },
         ]}
       />
       <Section className="bg-soft">

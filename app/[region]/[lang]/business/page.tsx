@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 
+import { BookOpenText, Storefront } from "@phosphor-icons/react/dist/ssr";
 import { share } from "@/lib/og/share";
 import Link from "@/components/site/local-link";
-import { BookOpenText, MapPin, NavigationArrow, Package, Receipt, Storefront, Users, Wallet } from "@phosphor-icons/react/dist/ssr";
 
 import { Benefits, Faq, FinalCta, PageHero, Photo, Steps } from "@/components/site/blocks";
 import { Device } from "@/components/site/device";
 import { ButtonLink, Eyebrow, Phone, Placeholder, Section } from "@/components/site/ui";
 import { DOCS_URL, GET_APP } from "@/lib/site";
 
-export const metadata: Metadata = share("MERUS for business", "Deliveries for shops, kitchens and brands, paid from one business wallet. Plus docs for connecting your own systems.");
+export const metadata: Metadata = share("MERUS for business", "Deliveries for shops, kitchens and brands, paid from one business wallet. Plus docs for connecting your own systems.", "business");
 
 const open = (
   <ButtonLink href={GET_APP} icon={<Storefront size={20} aria-hidden />}>
@@ -40,12 +40,12 @@ export default function BusinessPage() {
       <Benefits
         title="Run deliveries without the phone calls."
         items={[
-          { icon: <Package size={24} />, title: "New delivery in seconds", body: "Your pickup address is saved, so you only add where it is going." },
-          { icon: <MapPin size={24} />, title: "Many drops, one run", body: "Group orders and track each stop on one screen." },
-          { icon: <Users size={24} />, title: "Your team inside", body: "Invite staff to book and follow deliveries." },
-          { icon: <Wallet size={24} />, title: "A business wallet", body: "Top up once and pay for every delivery from it." },
-          { icon: <Receipt size={24} />, title: "Receipts and reports", body: "Every delivery is ready for your books." },
-          { icon: <NavigationArrow size={24} />, title: "Live tracking", body: "Share where an order is with your customer." },
+          { art: "order", title: "New delivery in seconds", body: "Your pickup address is saved, so you only add where it is going." },
+          { art: "truck", title: "Many drops, one run", body: "Group orders and track each stop on one screen." },
+          { art: "team", title: "Your team inside", body: "Invite staff to book and follow deliveries." },
+          { art: "wallet", title: "A business wallet", body: "Top up once and pay for every delivery from it." },
+          { art: "receipt", title: "Receipts and reports", body: "Every delivery is ready for your books." },
+          { art: "scooter", title: "Live tracking", body: "Share where an order is with your customer." },
         ]}
       />
       <Steps

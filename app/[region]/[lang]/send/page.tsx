@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 
+import { Check, Package } from "@phosphor-icons/react/dist/ssr";
 import { share } from "@/lib/og/share";
-import { Check, Lock, NavigationArrow, Package, Receipt, Wallet } from "@phosphor-icons/react/dist/ssr";
 
 import { Benefits, Faq, FinalCta, PageHero, Photo, Steps, VehicleCards } from "@/components/site/blocks";
 import { Device } from "@/components/site/device";
 import { ButtonLink, Eyebrow, Phone, Placeholder, Section, Stores } from "@/components/site/ui";
 import { GET_APP } from "@/lib/site";
 
-export const metadata: Metadata = share("Send a parcel", "Send a parcel to anyone in town with MERUS. Up to 15 kg by bike and 80 kg by car, tracked live and handed over with a code.");
+export const metadata: Metadata = share("Send a parcel", "Send a parcel to anyone in town with MERUS. Up to 15 kg by bike and 80 kg by car, tracked live and handed over with a code.", "send");
 
 const send = (
   <ButtonLink href={GET_APP} icon={<Package size={20} aria-hidden />}>
@@ -93,10 +93,10 @@ export default function SendPage() {
       <Benefits
         title="Built for parcels that matter."
         items={[
-          { icon: <NavigationArrow size={24} />, title: "Live tracking", body: "See the parcel move from pickup to the door." },
-          { icon: <Lock size={24} />, title: "Code at handover", body: "No code, no handover." },
-          { icon: <Wallet size={24} />, title: "Pay from your wallet", body: "No cash for you or the receiver." },
-          { icon: <Receipt size={24} />, title: "Proof it arrived", body: "Every delivery ends with a receipt in your activity." },
+          { art: "scooter", title: "Live tracking", body: "See the parcel move from pickup to the door." },
+          { art: "lock", title: "Code at handover", body: "No code, no handover." },
+          { art: "coins", title: "Pay from your wallet", body: "No cash for you or the receiver." },
+          { art: "proof", title: "Proof it arrived", body: "Every delivery ends with a receipt in your activity." },
         ]}
       />
       <Faq

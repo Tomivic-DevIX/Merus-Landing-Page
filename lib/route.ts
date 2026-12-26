@@ -53,8 +53,14 @@ export function follow(path: LngLat[]) {
   for (let i = 1; i < path.length; i++) marks.push(marks[i - 1] + metres(path[i - 1], path[i]));
   const total = marks[marks.length - 1];
   const at = (d: number): LngLat => {
-    const i = Math.max(1, marks.findIndex((m) => m >= d));
-    const f = (d - marks[i - 1]) / Math.max(1, marks[i] - marks[i - 1]);
+    let i = 1;
+    let hi = marks.length - 1;
+    while (i < hi) {
+      const mid = (i + hi) >> 1;
+      if (marks[mid] >= d) hi = mid;
+      else i = mid + 1;
+    }
+    const f = Math.min(1, Math.max(0, (d - marks[i - 1]) / (marks[i] - marks[i - 1] || 1)));
     const a = path[i - 1];
     const b = path[i];
     return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
@@ -63,5 +69,32 @@ export function follow(path: LngLat[]) {
   return { total, at, heading };
 }
 
+/** The same path with its corners rounded over about `reach` metres, so a camera on it never jerks. */
+export function smooth(path: LngLat[], reach = 10, step = 4): LngLat[] {
+  const { total, at } = follow(path);
+  const n = Math.max(1, Math.round(total / step));
+  const out: LngLat[] = [];
+  for (let k = 0; k <= n; k++) {
+    const d = (k / n) * total;
+    // The window shrinks to nothing at both ends, so the path still starts and stops in the same place.
+    const r = Math.min(reach, d, total - d);
+    let x = 0;
+    let y = 0;
+    let sum = 0;
+    for (let j = -4; j <= 4; j++) {
+      const w = 5 - Math.abs(j);
+      const p = at(d + (j / 4) * r);
+      x += p[0] * w;
+      y += p[1] * w;
+      sum += w;
+    }
+    out.push([x / sum, y / sum]);
+  }
+  return out;
+}
+
+/** The difference between two headings, from -180 to 180. */
+export const gap = (from: number, to: number) => ((((to - from + 180) % 360) + 360) % 360) - 180;
+
 /** Turns from one heading toward another by a share, the short way round. */
-export const turn = (from: number, to: number, share: number) => from + ((((to - from + 540) % 360) - 180) * share);
+export const turn = (from: number, to: number, share: number) => from + gap(from, to) * share;

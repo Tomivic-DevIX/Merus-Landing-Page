@@ -6,7 +6,7 @@ import { QrShowcase } from "@/components/home/qr-showcase";
 import { GetAppActions } from "@/components/site/get-app-actions";
 import { UnderHeader } from "@/components/site/under-header";
 
-export const metadata: Metadata = share("Get the app", "Open MERUS on the web right away, scan the code with your phone, or download it from the App Store or Google Play.");
+export const metadata: Metadata = share("Get the app", "Open MERUS on the web right away, scan the code with your phone, or download it from the App Store or Google Play.", "get-app");
 
 const STEPS = [
   { n: "1", title: "Scan or tap", body: "Scan the code, or open MERUS on the web." },

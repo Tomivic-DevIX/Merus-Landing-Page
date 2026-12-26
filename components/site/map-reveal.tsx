@@ -24,7 +24,7 @@ export function MapReveal({ ready, tone = "day", className, children }: { ready:
       <div
         className={cn(
           "absolute inset-0 transition-[opacity,filter,transform] duration-[900ms] ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-opacity",
-          ready ? "scale-100 opacity-100 blur-0" : "scale-[1.04] opacity-0 blur-[10px]",
+          ready ? "scale-100 opacity-100 blur-none" : "scale-[1.04] opacity-0 blur-[10px]",
         )}>
         {children}
       </div>

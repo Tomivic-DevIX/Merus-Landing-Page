@@ -4,19 +4,23 @@ import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
+// The last measured height, so the next page starts in the right place.
+let known = 112;
+
 /**
  * A full-bleed section that slides up under the marquee and header, so its background starts at
  * the very top of the screen. Children get `--lift`, the height to keep clear.
  */
 export function UnderHeader({ children, className, label }: { children: ReactNode; className?: string; label?: string }) {
   const box = useRef<HTMLElement>(null);
-  const [lift, setLift] = useState(112);
+  const [lift, setLift] = useState(known);
   useLayoutEffect(() => {
     const measure = () => {
       const el = box.current;
       if (!el) return;
       const mt = Number.parseFloat(getComputedStyle(el).marginTop) || 0;
-      setLift(Math.max(0, Math.round(el.getBoundingClientRect().top + window.scrollY - mt)));
+      known = Math.max(0, Math.round(el.getBoundingClientRect().top + window.scrollY - mt));
+      setLift(known);
     };
     measure();
     window.addEventListener("resize", measure);

@@ -8,6 +8,7 @@ import { FaqList } from "./faq-list";
 import { Reveal } from "./reveal";
 import { Tagline } from "./tagline";
 import { Eyebrow, Section, Stores } from "./ui";
+import { WhyCards, type WhyItem } from "./why-cards";
 
 export function PageHero({
   eyebrow,
@@ -73,7 +74,7 @@ export function Photo({ src, alt, position = "center", priority, pan }: { src: s
   return <div className="motion-loop absolute inset-0 [animation:merus-pan_24s_cubic-bezier(0.22,1,0.36,1)_infinite_alternate]">{img}</div>;
 }
 
-export function Benefits({ title, items, eyebrow = "Why MERUS", sub }: { title: ReactNode; items: { icon: ReactNode; title: string; body: ReactNode }[]; eyebrow?: string; sub?: string }) {
+export function Benefits({ title, items, eyebrow = "Why MERUS", sub }: { title: ReactNode; items: WhyItem[]; eyebrow?: string; sub?: string }) {
   return (
     <Section>
       <div className="flex flex-wrap items-end justify-between gap-6">
@@ -83,17 +84,7 @@ export function Benefits({ title, items, eyebrow = "Why MERUS", sub }: { title: 
         </div>
         {sub ? <p className="body-3 max-w-[400px] text-slate">{sub}</p> : null}
       </div>
-      <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {items.map((b, i) => (
-          <Reveal key={b.title} delay={(i % 3) * 0.06}>
-            <div className="h-full rounded-2xl border border-line bg-white p-6 transition-colors duration-300 ease-base hover:border-ember/40">
-              <span className="flex size-12 items-center justify-center rounded-xl bg-ember-soft text-ember">{b.icon}</span>
-              <p className="title-2 mt-6 text-ink">{b.title}</p>
-              <p className="body-6 mt-2 text-slate">{b.body}</p>
-            </div>
-          </Reveal>
-        ))}
-      </div>
+      <WhyCards items={items} />
     </Section>
   );
 }

@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion, useInView } from "motion/react";
-import { ArrowUpRight, Code, Lightning, Play, X } from "@phosphor-icons/react";
+import { ArrowUpRight, Code, Play, X } from "@phosphor-icons/react";
 
 import { ParticleMorph } from "@/components/motion/particle-morph";
 import { AreaButton } from "@/components/site/area-context";
@@ -20,8 +20,8 @@ const EASE = [0.23, 1, 0.32, 1] as const;
 
 // The two ways to move in the app today: a car ride, or a bike for parcels.
 const GO = [
-  { id: "ride", label: "Ride", line: "A car to your door, fare up front", shape: { label: "Car", path: SHAPE_PATHS.car, viewBox: 256 } },
-  { id: "bike", label: "Bike", line: "Parcels across town, up to 15 kg", shape: { label: "Motorbike", path: SHAPE_PATHS.motorcycle, viewBox: 256 } },
+  { id: "ride", label: "Ride", line: "Fare shown up front", shape: { label: "Car", path: SHAPE_PATHS.car, viewBox: 256 } },
+  { id: "bike", label: "Bike", line: "Parcels up to 15 kg", shape: { label: "Motorbike", path: SHAPE_PATHS.motorcycle, viewBox: 256 } },
 ] as const;
 
 const STACK = ["/img/3d/pin.png", "/img/3d/car.png", "/img/3d/box.png", "/img/3d/wallet.png"];
@@ -84,31 +84,29 @@ function GoCard() {
     return () => window.clearInterval(id);
   }, [reduce, picked, seen]);
   const cur = GO[i];
-  const { href } = useLocale();
   return (
-    <div ref={self} className={cn(CARD, "flex h-[var(--row)] w-[86%] flex-none snap-center flex-col gap-2 px-[17px] py-4 md:w-auto")}>
-      <div className="flex items-start gap-2.5">
-        <Lightning size={22} weight="duotone" className="mt-0.5 flex-none text-ember" aria-hidden />
-        <div className="min-w-0 flex-1">
-          <p className="body-2 text-[#f0f2f5]">How do you want to go?</p>
-          <div className="relative h-5 overflow-hidden" aria-live="polite">
+    <div ref={self} className={cn(CARD, "flex h-[var(--row)] w-[86%] flex-none snap-center sm:w-[46%] items-stretch gap-2 py-3 pl-4 pr-2 lg:w-auto lg:py-5 lg:pl-5 lg:pr-3")}>
+      <div className="flex min-w-0 flex-1 flex-col justify-between gap-2">
+        <div>
+          <p className="body-5 text-[#f0f2f5] lg:body-2">
+            <span className="lg:hidden">Ride or bike?</span>
+            <span className="hidden lg:inline">How do you want to go?</span>
+          </p>
+          <div className="relative mt-0.5 h-5 overflow-hidden" aria-live="polite">
             <AnimatePresence mode="wait" initial={false}>
               <motion.p
                 key={cur.id}
                 initial={reduce ? { opacity: 0 } : { opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8 }}
-                transition={{ duration: 0.25, ease: EASE }}
-                className="body-5 truncate text-haze">
+                transition={{ duration: 0.2, ease: EASE }}
+                className="caption-2 truncate text-haze">
                 {cur.line}
               </motion.p>
             </AnimatePresence>
           </div>
         </div>
-      </div>
-      <ParticleMorph shape={cur.shape} duration={0.6} gap={4} dotSize={3} scatterRadius={36} className="min-h-0 w-full flex-1 text-ember" />
-      <div className="flex items-center justify-between gap-3">
-        <div role="tablist" aria-label="How do you want to go?" className="flex rounded-full bg-[#06203b] p-1 ring-1 ring-white/10">
+        <div role="tablist" aria-label="How do you want to go?" className="flex w-fit rounded-full bg-[#06203b] p-1 ring-1 ring-white/10">
           {GO.map((g, k) => (
             <button
               key={g.id}
@@ -125,11 +123,9 @@ function GoCard() {
             </button>
           ))}
         </div>
-        <Link href={href(GET_APP)} className="caption-2 flex flex-none items-center gap-1 whitespace-nowrap rounded-full px-2 py-1 text-mist transition-colors duration-200 ease-out hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember">
-          Open the app
-          <ArrowUpRight size={14} weight="bold" aria-hidden />
-        </Link>
       </div>
+      {/* The full height of the card, so the drawing is never squeezed. */}
+      <ParticleMorph shape={cur.shape} duration={0.5} gap={2.75} dotSize={2.1} scatterRadius={28} className="h-full w-[38%] flex-none text-ember" />
     </div>
   );
 }
@@ -175,6 +171,7 @@ export function Hero({ areas }: { areas: ServiceArea[] }) {
   const [film, setFilm] = useState(false);
   const strip = useRef<HTMLDivElement>(null);
   const words = useRef<HTMLDivElement>(null);
+  const inner = useRef<HTMLDivElement>(null);
   const [anchor, setAnchor] = useState<{ x: number; y: number; hide?: boolean } | null>(null);
 
   // Put the rider in the middle of the open space between the words and the cards, on any screen.
@@ -191,12 +188,14 @@ export function Hero({ areas }: { areas: ServiceArea[] }) {
       // The rider is about 80 px tall and stands on the spot, so the spot sits a little below the middle.
       const y = Math.min(to - 12, Math.max(from + 84, (from + to) / 2 + 40));
       // Too little room to show the rider cleanly: keep the road, hide the rider.
-      setAnchor({ x: wide ? 0.75 : 0.5, y: (y - s.top) / s.height, hide: !wide && to - from < 100 });
+      setAnchor({ x: wide ? 0.75 : 0.5, y: (y - s.top) / s.height, hide: !wide && to - from < 92 });
     };
     place();
     const ro = new ResizeObserver(place);
     ro.observe(sec);
     ro.observe(top);
+    // The words and cards move when a phone shows or hides its browser bar.
+    if (inner.current) ro.observe(inner.current);
     return () => ro.disconnect();
   }, []);
   const [slide, setSlide] = useState(0);
@@ -227,7 +226,7 @@ export function Hero({ areas }: { areas: ServiceArea[] }) {
     <section
       ref={box}
       aria-label="MERUS"
-      className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-[#03182f] text-white [--row:clamp(176px,25svh,244px)] md:h-[100svh] md:min-h-[640px]"
+      className="relative isolate flex min-h-[100lvh] flex-col overflow-hidden bg-[#03182f] text-white [--row:clamp(112px,17svh,140px)] lg:h-[100lvh] lg:min-h-[640px] lg:[--row:clamp(176px,25svh,244px)]"
       style={{ marginTop: -lift }}>
       {/* Ilorin at night, close in, under a navy veil; fine grain over the whole screen. */}
       <HeroMap className="absolute inset-0 -z-20" anchor={anchor} />
@@ -238,9 +237,10 @@ export function Hero({ areas }: { areas: ServiceArea[] }) {
       />
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 opacity-[0.05]" style={{ backgroundImage: "url(/img/hero/noise.png)", backgroundSize: "1024px 1024px" }} />
 
-      <div className="mx-auto flex min-h-0 w-full max-w-[1180px] flex-1 flex-col items-center justify-between gap-4 px-4 pb-3 text-center md:gap-6 md:pb-8" style={{ paddingTop: lift + 20 }}>
+      {/* The map fills the tallest screen; the words and cards keep to the part you can see now. */}
+      <div ref={inner} className="mx-auto flex min-h-[100dvh] w-full max-w-[1180px] flex-none flex-col items-center justify-between gap-4 px-4 pb-3 text-center lg:gap-6 lg:h-[100dvh] lg:min-h-[640px] lg:pb-8" style={{ paddingTop: lift + 20 }}>
        <div ref={words} className="flex flex-col items-center">
-        <motion.h1 {...rise(0)} className="max-w-[900px] text-[clamp(2.1rem,9.4vw,2.6rem)] font-medium sm:text-[clamp(2.4rem,min(6.6vw,8svh),5.125rem)] leading-[1.06] tracking-[-0.035em] text-[#f5f7fa]">
+        <motion.h1 {...rise(0)} className="max-w-[900px] text-[clamp(1.7rem,9.2vw,2.6rem)] font-medium sm:text-[clamp(2.4rem,min(6.6vw,8svh),5.125rem)] leading-[1.06] tracking-[-0.035em] text-[#f5f7fa]">
           {t("home.h1a")}
           <br />
           {t("home.h1b")}
@@ -251,23 +251,23 @@ export function Hero({ areas }: { areas: ServiceArea[] }) {
           <span className="hidden sm:inline">{t("home.sub")}</span>
         </motion.p>
 
-        <motion.div {...rise(2)} className="mt-[clamp(16px,2.6svh,28px)] flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+        <motion.div {...rise(2)} className="mt-[clamp(16px,2.6svh,28px)] flex flex-wrap items-center justify-center gap-x-2 gap-y-2 sm:gap-x-4">
           <JoinedButton href={href(GET_APP)}>{t("cta.book")}</JoinedButton>
           <div className="flex items-center gap-2">
-            <Link href={href("/prices")} className="button-md rounded-full px-3 py-2 text-mist transition-colors duration-200 ease-out hover:bg-white/5 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember">
+            <Link href={href("/prices")} className="button-md rounded-full px-3 py-2 text-mist max-[350px]:hidden transition-colors duration-200 ease-out hover:bg-white/5 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember">
               {t("cta.prices")}
             </Link>
-            <span aria-hidden className="h-4 w-px bg-white/15" />
-            <Link href={href(DOCS_URL)} className="button-md flex items-center gap-1.5 rounded-full px-3 py-2 text-mist transition-colors duration-200 ease-out hover:bg-white/5 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember">
+            <span aria-hidden className="hidden h-4 w-px bg-white/15 sm:block" />
+            <Link href={href(DOCS_URL)} className="button-md hidden items-center gap-1.5 rounded-full px-3 py-2 text-mist sm:flex transition-colors duration-200 ease-out hover:bg-white/5 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember">
               <Code size={18} weight="bold" className="text-ember" aria-hidden />
               Business docs
             </Link>
           </div>
         </motion.div>
 
-        {/* Where MERUS runs today, from the live service areas. */}
+        {/* Where MERUS runs today, from the live service areas. On a phone the strip at the top already says it. */}
         {areas.length ? (
-          <motion.div {...rise(3)} className="mt-[clamp(12px,2.4svh,28px)]">
+          <motion.div {...rise(3)} className="mt-[clamp(12px,2.4svh,28px)] hidden sm:block">
             <AreaButton className="group flex items-center gap-2.5 rounded-2xl p-1 pr-3 text-left transition-colors duration-200 ease-out hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember">
               <span className="flex">
                 {STACK.map((src, i) => (
@@ -292,26 +292,28 @@ export function Hero({ areas }: { areas: ServiceArea[] }) {
 
        </div>
 
-        {/* The card row: one row on a wide screen, a swipeable strip on a phone. */}
-        <motion.div {...rise(4)} className="w-full md:max-w-[1115px]">
+        {/* The card row: one row on a wide screen, a swipeable strip on phones and tablets. */}
+        <motion.div {...rise(4)} className="w-full lg:max-w-[1115px]">
         <div
           ref={strip}
           onScroll={onStrip}
-          className="-mx-4 flex w-[calc(100%+2rem)] max-w-none snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 pt-2 text-left [scrollbar-width:none] md:mx-0 md:grid md:w-full md:snap-none md:grid-cols-[392fr_374fr_392fr] md:gap-[27px] md:overflow-visible md:px-0 md:pb-0 md:pt-0 [&::-webkit-scrollbar]:hidden">
+          className="-mx-4 flex w-[calc(100%+2rem)] max-w-none snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 pt-2 text-left [scrollbar-width:none] lg:mx-0 lg:grid lg:w-full lg:snap-none lg:grid-cols-[392fr_374fr_392fr] lg:gap-[27px] lg:overflow-visible lg:px-0 lg:pb-0 lg:pt-0 [&::-webkit-scrollbar]:hidden">
           <GoCard />
 
-          <div className="grid h-[var(--row)] w-[86%] flex-none snap-center grid-cols-[1fr_70px] grid-rows-[1fr_auto] gap-4 md:w-auto md:gap-[27px]">
+          <div className="grid h-[var(--row)] w-[86%] flex-none snap-center sm:w-[46%] grid-cols-2 gap-4 lg:w-auto lg:grid-cols-[1fr_70px] lg:grid-rows-[1fr_auto] lg:gap-[27px]">
             <div className={cn(CARD, "flex flex-col items-center justify-center gap-1 p-4 text-center")}>
               <p className="text-[32px] font-semibold tabular-nums leading-9 tracking-[-0.03em] text-[#eef1f5]">15 kg</p>
               <p className="body-5 text-haze">
-                Parcels by <span className="text-mist">bike</span>, up to
+                <span className="hidden lg:inline">Parcels by </span><span className="lg:hidden">max, by </span><span className="text-mist">bike</span><span className="hidden lg:inline">, up to</span>
               </p>
             </div>
-            <Lights />
-            <div className={cn(CARD, "col-span-2 flex h-[clamp(72px,9svh,94px)] items-center gap-3 px-[17px]")}>
+            <div className="hidden lg:grid">
+              <Lights />
+            </div>
+            <div className={cn(CARD, "flex flex-col items-center justify-center gap-1 p-4 text-center lg:col-span-2 lg:h-[clamp(72px,9svh,94px)] lg:flex-row lg:justify-start lg:gap-3 lg:px-[17px] lg:py-0 lg:text-left")}>
               <p className="flex-none text-[32px] font-semibold tabular-nums leading-9 tracking-[-0.03em] text-[#eef1f5]">80 kg</p>
               <p className="body-5 text-haze">
-                Parcels by <span className="text-mist">car</span>, up to. Fare shown before you book.
+                <span className="hidden lg:inline">Parcels by </span><span className="lg:hidden">max, by </span><span className="text-mist">car</span><span className="hidden lg:inline">, up to. Fare shown before you book.</span>
               </p>
             </div>
           </div>
@@ -320,7 +322,7 @@ export function Hero({ areas }: { areas: ServiceArea[] }) {
             type="button"
             onClick={() => setFilm(true)}
             aria-label="Play the MERUS app film"
-            className={cn(CARD, "group relative block h-[var(--row)] w-[86%] flex-none snap-center overflow-hidden md:w-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember")}>
+            className={cn(CARD, "group relative block h-[var(--row)] w-[86%] flex-none snap-center sm:w-[46%] overflow-hidden lg:w-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember")}>
             <Image src="/video/merus-app.jpg" alt="" fill sizes="392px" className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]" />
             <span className="absolute inset-0 bg-[#010d1c]/10" />
             <span className="caption-3 absolute left-4 top-4 rounded-full bg-black/40 px-2.5 py-1 text-white backdrop-blur">Watch the app, 0:30</span>
@@ -330,7 +332,7 @@ export function Hero({ areas }: { areas: ServiceArea[] }) {
           </button>
         </div>
         {/* On a phone, three bars under the strip show there is more to swipe to, and where you are. */}
-        <div className="mt-2 flex justify-center gap-1.5 md:hidden" aria-hidden>
+        <div className="mt-2 flex justify-center gap-1.5 lg:hidden" aria-hidden>
           {[0, 1, 2].map((k) => (
             <button
               key={k}

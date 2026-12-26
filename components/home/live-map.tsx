@@ -6,7 +6,7 @@ import { CarFront, Package } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import "mapbox-gl/dist/mapbox-gl.css";
 
-import { decode, follow, STADIUM_TO_SABO, turn, type LngLat } from "@/lib/route";
+import { decode, follow, gap, smooth, STADIUM_TO_SABO, type LngLat } from "@/lib/route";
 import LiquidGlassButton, { type LiquidGlassAction } from "@/components/kokonutui/liquid-glass-button";
 import { isLowEnd, runWhileVisible } from "@/lib/loop";
 import { MapReveal } from "@/components/site/map-reveal";
@@ -63,6 +63,74 @@ function leg(t: number, T: number, L: number) {
   return L * Math.min(1, Math.max(0, s));
 }
 
+const PIN_SCALE = 3;
+
+/** A pin with its label above it, drawn once as a picture for the map. */
+async function drawPin(src: string, tag: string, tone: string, family: string) {
+  const img = new window.Image();
+  img.src = src;
+  const font = `600 11px ${family}`;
+  await Promise.all([img.decode(), document.fonts.load(font, tag).catch(() => null)]);
+  const canvas = document.createElement("canvas");
+  const c = canvas.getContext("2d")!;
+  c.font = font;
+  const pill = Math.ceil(c.measureText(tag).width) + 18;
+  const w = pill + 24;
+  const h = 78;
+  canvas.width = w * PIN_SCALE;
+  canvas.height = h * PIN_SCALE;
+  c.scale(PIN_SCALE, PIN_SCALE);
+  c.shadowColor = "rgba(4,31,60,0.28)";
+  c.shadowBlur = 10 * PIN_SCALE;
+  c.shadowOffsetY = 4 * PIN_SCALE;
+  c.fillStyle = tone;
+  c.beginPath();
+  c.roundRect(12, 8, pill, 22, 11);
+  c.fill();
+  c.shadowBlur = 6 * PIN_SCALE;
+  c.drawImage(img, w / 2 - 17, 34, 34, 40);
+  c.shadowColor = "transparent";
+  c.fillStyle = "#fff";
+  c.font = font;
+  c.textAlign = "center";
+  c.textBaseline = "middle";
+  c.fillText(tag, w / 2, 19.5);
+  return c.getImageData(0, 0, canvas.width, canvas.height);
+}
+
+/**
+ * Says whether to draw on this screen refresh. It draws on every one, up to 120 a second.
+ * If a device cannot keep up, it first drops the 3D buildings (`lighten`), then draws every second refresh.
+ */
+function pacer(lighten: () => void) {
+  const gaps: number[] = [];
+  let refresh = 1000 / 60;
+  let skip = 180; // The first seconds are busy with loading, so they do not count.
+  let bad = 0;
+  let level = 0;
+  let odd = false;
+  return (dt: number) => {
+    if (skip > 0) skip--;
+    else if (level < 2 && gaps.push(dt) === 90) {
+      gaps.sort((a, b) => a - b);
+      refresh = Math.min(refresh, Math.max(4, gaps[9]));
+      const late = gaps.filter((g) => g > refresh * 1.5).length;
+      gaps.length = 0;
+      bad = late > 22 ? bad + 1 : 0;
+      if (bad === 2) {
+        bad = 0;
+        // A fast screen can halve its rate and still show 60 a second, so it keeps the buildings.
+        if (level === 0 && refresh > 12) {
+          level = 1;
+          lighten();
+        } else level = 2;
+      }
+    }
+    odd = !odd;
+    return level < 2 || odd;
+  };
+}
+
 /** A tilted 3D map of Ilorin that follows the trip, with the app's route, pins and vehicle. */
 function TripMap({ mode, onLive, className }: { mode: Mode; onLive: (l: Live) => void; className?: string }) {
   const wrap = useRef<HTMLDivElement>(null);
@@ -90,8 +158,7 @@ function TripMap({ mode, onLive, className }: { mode: Mode; onLive: (l: Live) =>
         import("mapbox-gl").then(({ default: mapboxgl }) => {
           if (gone) return;
           mapboxgl.accessToken = TOKEN;
-          const path = decode(STADIUM_TO_SABO);
-          const route = follow(path);
+          const route = follow(smooth(decode(STADIUM_TO_SABO)));
           const dStart = route.total * START;
           const dPick = route.total * PICKUP;
           const toPick = dPick - dStart;
@@ -118,9 +185,9 @@ function TripMap({ mode, onLive, className }: { mode: Mode; onLive: (l: Live) =>
             bearing: route.heading(dStart),
             interactive: false,
             attributionControl: false,
-            fadeDuration: 0,
+            // Street and place names fade in and out instead of blinking.
+            fadeDuration: 300,
             antialias: !low,
-            maxTileCacheSize: 60,
           });
           instance = map;
           map.addControl(new mapboxgl.AttributionControl({ compact: true }), "bottom-right");
@@ -133,23 +200,29 @@ function TripMap({ mode, onLive, className }: { mode: Mode; onLive: (l: Live) =>
           pad();
           map.on("resize", pad);
 
-          // The app's own A and B pins with their labels.
-          const pin = (src: string, tag: string, tone: string) => {
-            const p = document.createElement("div");
-            p.style.cssText = "display:flex;flex-direction:column;align-items:center;gap:4px";
-            p.innerHTML = `<span style="font:600 11px/1 var(--font-sans),system-ui;color:#fff;background:${tone};padding:5px 9px;border-radius:9999px;box-shadow:0 4px 12px rgba(4,31,60,.25)">${tag}</span><img src="${src}" alt="" width="34" height="40" style="display:block;filter:drop-shadow(0 6px 6px rgba(4,31,60,.3))" />`;
-            return p;
-          };
-          new mapboxgl.Marker({ element: pin("/img/app/pin-start.png", "Pickup", "#041F3C"), anchor: "bottom" }).setLngLat(route.at(dPick)).addTo(map);
-          new mapboxgl.Marker({ element: pin("/img/app/pin-finish.png", "Destination", "#F66001"), anchor: "bottom" }).setLngLat(path[path.length - 1]).addTo(map);
+          // The app's own A and B pins, drawn by the map itself so they never drift from the street.
+          const font = getComputedStyle(el).fontFamily;
+          const pins = Promise.all([drawPin("/img/app/pin-start.png", "Pickup", "#041F3C", font), drawPin("/img/app/pin-finish.png", "Destination", "#F66001", font)]).catch(() => null);
 
           map.on("load", () => {
+            // Daylight without cast shadows: drawing those every frame was over half of the map's work.
+            map.setLights([
+              { id: "sky", type: "ambient", properties: { color: "#ffffff", intensity: 0.8 } },
+              { id: "sun", type: "directional", properties: { color: "#ffffff", intensity: 0.3, direction: [210, 30], "cast-shadows": false } },
+            ]);
             map.addSource("come", { type: "geojson", data: { type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: slice(dStart, dPick) } } });
             map.addSource("trip", { type: "geojson", data: { type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: slice(dPick, route.total) } } });
             // The way to the pickup in navy dots, the trip itself in orange: like the app.
             map.addLayer({ id: "come-dots", type: "line", source: "come", slot: "middle", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#041F3C", "line-width": 4.5, "line-dasharray": [0, 2], "line-emissive-strength": 1 } });
             map.addLayer({ id: "trip-halo", type: "line", source: "trip", slot: "middle", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#F66001", "line-width": 14, "line-opacity": 0.2, "line-emissive-strength": 1 } });
             map.addLayer({ id: "trip-dots", type: "line", source: "trip", slot: "middle", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#F66001", "line-width": 5, "line-dasharray": [0, 2], "line-emissive-strength": 1 } });
+            void pins.then((images) => {
+              if (gone || !images) return;
+              images.forEach((image, i) => map.addImage(`pin-${i}`, image, { pixelRatio: PIN_SCALE }));
+              const stops = [route.at(dPick), route.at(route.total)];
+              map.addSource("stops", { type: "geojson", data: { type: "FeatureCollection", features: stops.map((p, i) => ({ type: "Feature" as const, properties: { icon: `pin-${i}` }, geometry: { type: "Point" as const, coordinates: p } })) } });
+              map.addLayer({ id: "stops", type: "symbol", source: "stops", slot: "top", layout: { "icon-image": ["get", "icon"], "icon-anchor": "bottom", "icon-allow-overlap": true, "icon-padding": 6 }, paint: { "icon-emissive-strength": 1, "icon-occlusion-opacity": 1 } });
+            });
             setReady(true);
 
             const state = (t: number): { d: number; live: Live } => {
@@ -189,29 +262,54 @@ function TripMap({ mode, onLive, className }: { mode: Mode; onLive: (l: Live) =>
               return;
             }
 
+            const show = (o: number) => {
+              const next = o.toFixed(2);
+              if (next === shown) return;
+              shown = next;
+              el.style.opacity = next;
+              if (car.current) car.current.style.opacity = next;
+            };
+            const pace = pacer(() => map.setConfigProperty("basemap", "show3dObjects", false));
+            let shown = "";
             let t = 0;
             let spare = 0;
             let heading = route.heading(dStart);
+            let moved = -1;
+            let resting = 0;
             let last = -1e9;
             let phase: Phase | null = null;
+            show(0);
             stop = runWhileVisible(outer, (dt, now) => {
-              // At most about 60 moves a second, even on fast screens.
               spare += dt;
-              if (spare < 15) return;
+              if (!pace(dt)) return;
               const step = spare;
               spare = 0;
-              t = (t + step) % LOOP;
+              // Between trips, stay hidden until the streets at the start are drawn again.
+              if (resting > 0) {
+                resting += step;
+                if (resting < 250 || (resting < 3000 && !map.areTilesLoaded())) return;
+                resting = 0;
+              }
+              t += step;
+              if (t >= LOOP) {
+                t = 0;
+                resting = 1;
+                heading = route.heading(dStart);
+                moved = -1;
+                show(0);
+              }
               const s = state(t);
-              here = route.at(s.d);
               // Turn toward the road ahead at a steady rate, whatever the frame rate.
-              heading = turn(heading, route.heading(s.d, 25, 80), 1 - Math.exp(-step / 450));
-              map.jumpTo({ center: here, bearing: heading });
-              const road = route.heading(s.d, 6, 10);
-              tilt = Math.max(-30, Math.min(30, ((road - heading + 540) % 360) - 180));
-              place();
-              const fade = String(Math.max(0, Math.min(1, t / FADE_MS, (LOOP - t) / FADE_MS)));
-              el.style.opacity = fade;
-              if (car.current) car.current.style.opacity = fade;
+              const off = gap(heading, route.heading(s.d, 25, 80));
+              if (Math.abs(s.d - moved) > 0.001 || Math.abs(off) > 0.02) {
+                moved = s.d;
+                here = route.at(s.d);
+                heading += off * (1 - Math.exp(-step / 450));
+                map.jumpTo({ center: here, bearing: heading });
+                tilt = Math.max(-30, Math.min(30, gap(heading, route.heading(s.d, 10, 14))));
+                place();
+              }
+              show(Math.max(0, Math.min(1, t / FADE_MS, (LOOP - t) / FADE_MS)));
 
               if (s.live.phase !== phase || now - last > 500) {
                 phase = s.live.phase;
@@ -222,7 +320,7 @@ function TripMap({ mode, onLive, className }: { mode: Mode; onLive: (l: Live) =>
           });
         });
       },
-      { rootMargin: "400px" },
+      { rootMargin: "1200px" },
     );
     near.observe(outer);
 
@@ -234,7 +332,6 @@ function TripMap({ mode, onLive, className }: { mode: Mode; onLive: (l: Live) =>
     };
   }, []);
 
-  const v = VEHICLE[mode];
   return (
     <div ref={wrap} className={cn("absolute inset-0 overflow-hidden bg-[#dbe6f2]", className)}>
       <MapReveal ready={ready}>
@@ -242,11 +339,13 @@ function TripMap({ mode, onLive, className }: { mode: Mode; onLive: (l: Live) =>
         {/* The vehicle is placed on its point of the route every frame, so it always sits on the line. */}
         <div ref={car} className="pointer-events-none absolute left-0 top-0 origin-[50%_88%] will-change-transform">
           <span className="absolute bottom-[3%] left-1/2 h-2.5 w-[115%] -translate-x-1/2 rounded-[50%] bg-[#041f3c]/30 blur-[3px]" />
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div key={mode} initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }} transition={{ duration: 0.25, ease: EASE }}>
-              <Image src={v.src} alt="" width={v.w} height={v.h} className={cn("relative h-auto", v.size)} />
-            </motion.div>
-          </AnimatePresence>
+          {/* Both are always there, so switching never waits for a picture. */}
+          <div className="relative grid items-end justify-items-center">
+            {(Object.keys(VEHICLE) as Mode[]).map((id) => {
+              const v = VEHICLE[id];
+              return <Image key={id} src={v.src} alt="" width={v.w} height={v.h} loading="eager" className={cn("col-start-1 row-start-1 h-auto transition-opacity duration-200 ease-out", v.size, id !== mode && "opacity-0")} />;
+            })}
+          </div>
         </div>
       </MapReveal>
     </div>
@@ -254,8 +353,8 @@ function TripMap({ mode, onLive, className }: { mode: Mode; onLive: (l: Live) =>
 }
 
 const PICKS: LiquidGlassAction[] = [
-  { id: "ride", label: "A ride", icon: CarFront },
   { id: "parcel", label: "A parcel", icon: Package },
+  { id: "ride", label: "A ride", icon: CarFront },
 ];
 
 // Half circles cut from the card where its two halves meet, like a ticket.
@@ -272,7 +371,7 @@ const NOTCH_TOP: CSSProperties = {
 };
 
 export function LiveMap() {
-  const [mode, setMode] = useState<Mode>("ride");
+  const [mode, setMode] = useState<Mode>("parcel");
   const [live, setLive] = useState<Live>({ phase: "coming", left: 400, mins: 1, progress: 0.05 });
   const v = VEHICLE[mode];
   const copy = COPY[mode][live.phase](live);
@@ -281,7 +380,7 @@ export function LiveMap() {
     <div className="relative h-[580px] overflow-hidden rounded-3xl ring-1 ring-black/5 md:h-[640px]">
       <TripMap mode={mode} onLive={setLive} />
 
-      {/* Pick a ride or a parcel on a pane of glass over the map. */}
+      {/* Pick a ride or a parcel on a light pane over the map. */}
       <div className="absolute right-3 top-3 z-10 md:right-5 md:top-5">
         <LiquidGlassButton
           label={mode === "ride" ? "A ride" : "A parcel"}
@@ -290,6 +389,7 @@ export function LiveMap() {
           onSelect={(id) => setMode(id as Mode)}
           align="end"
           menuWidth={176}
+          solid
           className="text-navy"
         />
       </div>
@@ -306,7 +406,7 @@ export function LiveMap() {
             </AnimatePresence>
           </div>
           <div className="mt-3 h-1 overflow-hidden rounded-full bg-line">
-            <div className="h-full origin-left rounded-full bg-ember transition-transform duration-500 ease-out" style={{ transform: `scaleX(${Math.max(0.03, live.progress)})` }} />
+            <div className="h-full origin-left rounded-full bg-ember transition-transform duration-500 ease-linear" style={{ transform: `scaleX(${Math.max(0.03, live.progress)})` }} />
           </div>
           <div className="caption-3 mt-3 hidden items-center gap-2 text-ink sm:flex">
             <Image src="/img/app/pin-start.png" alt="" width={12} height={14} className="h-[14px] w-3 flex-none" />

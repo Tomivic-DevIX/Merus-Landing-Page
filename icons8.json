@@ -1,0 +1,184 @@
+{
+  "version": 2,
+  "illustrations": {
+    "style": "3d-casual-life",
+    "slots": {
+      "order": {
+        "id": "63d05335ccdac100018ed114",
+        "heading": "online shopping and delivery package boxes",
+        "file": "public/img/why/order.png",
+        "width": 456,
+        "height": 321,
+        "free_distribution": false
+      },
+      "truck": {
+        "id": "63da6a77a3747b00011cf3ab",
+        "heading": "delivery truck and cardboard boxes",
+        "file": "public/img/why/truck.png",
+        "width": 456,
+        "height": 198,
+        "free_distribution": false
+      },
+      "team": {
+        "id": "63df77ae320fa00001d9be9a",
+        "heading": "young people working at the desk",
+        "file": "public/img/why/team.png",
+        "width": 456,
+        "height": 445,
+        "free_distribution": false
+      },
+      "wallet": {
+        "id": "63e25300a3b8300001146eb8",
+        "heading": "wallet with coins and credit card",
+        "file": "public/img/why/wallet.png",
+        "width": 456,
+        "height": 423,
+        "free_distribution": false
+      },
+      "receipt": {
+        "id": "634efa0ec14fb5000114d6fb",
+        "heading": "cash receipt and coin",
+        "file": "public/img/why/receipt.png",
+        "width": 456,
+        "height": 329,
+        "free_distribution": false
+      },
+      "fare": {
+        "id": "634efa26c14fb5000114d70a",
+        "heading": "cash receipt from online shopping on mobile phone",
+        "file": "public/img/why/fare.png",
+        "width": 456,
+        "height": 415,
+        "free_distribution": false
+      },
+      "house": {
+        "id": "645a2f7f386f8e000136e66b",
+        "heading": "house",
+        "file": "public/img/why/house.png",
+        "width": 456,
+        "height": 274,
+        "free_distribution": false
+      },
+      "card": {
+        "id": "634c4d5bf40a4d0001c37f31",
+        "heading": "phone and credit card",
+        "file": "public/img/why/card.png",
+        "width": 456,
+        "height": 448,
+        "free_distribution": false
+      },
+      "friends": {
+        "id": "64676f463b7b520001adc5e6",
+        "heading": "young people taking selfie together",
+        "file": "public/img/why/friends.png",
+        "width": 385,
+        "height": 454,
+        "free_distribution": false
+      },
+      "chat": {
+        "id": "64c7cda05ba3e20001d489a5",
+        "heading": "mobile phone chat message notifications",
+        "file": "public/img/why/chat.png",
+        "width": 456,
+        "height": 310,
+        "free_distribution": false
+      },
+      "scooter": {
+        "id": "6358774e77d8670001616325",
+        "heading": "delivery boy on scooter",
+        "file": "public/img/why/scooter.png",
+        "width": 353,
+        "height": 456,
+        "free_distribution": false
+      },
+      "lock": {
+        "id": "677360cf5ef7810001c3aadb",
+        "heading": "lock with key",
+        "file": "public/img/why/lock.png",
+        "width": 442,
+        "height": 333,
+        "free_distribution": false
+      },
+      "coins": {
+        "id": "66e9febc5118ed000103e0fc",
+        "heading": "flying wallet with coins",
+        "file": "public/img/why/coins.png",
+        "width": 380,
+        "height": 456,
+        "free_distribution": false
+      },
+      "proof": {
+        "id": "63d0534accdac100018ed123",
+        "heading": "delivery package boxes",
+        "file": "public/img/why/proof.png",
+        "width": 455,
+        "height": 338,
+        "free_distribution": false
+      },
+      "bell": {
+        "id": "667d61b3ce0c080001ebfd51",
+        "heading": "ringing bell on blue",
+        "file": "public/img/why/bell.png",
+        "width": 451,
+        "height": 456,
+        "free_distribution": false
+      },
+      "clock": {
+        "id": "667d61cfce0c080001ebfd5d",
+        "heading": "alarm clock floating in the air",
+        "file": "public/img/why/clock.png",
+        "width": 456,
+        "height": 422,
+        "free_distribution": false
+      },
+      "trophy": {
+        "id": "63858e2d2ebc7a0001e63446",
+        "heading": "trophy and target",
+        "file": "public/img/why/trophy.png",
+        "width": 407,
+        "height": 370,
+        "free_distribution": false
+      },
+      "earnings": {
+        "id": "63e2531ca3b8300001146ec7",
+        "heading": "wallet with banknots credit card and coins",
+        "file": "public/img/why/earnings.png",
+        "width": 456,
+        "height": 318,
+        "free_distribution": false
+      },
+      "shield": {
+        "id": "66515f1739e9680001270240",
+        "heading": "yellow security shield with blue padlock",
+        "file": "public/img/why/shield.png",
+        "width": 398,
+        "height": 456,
+        "free_distribution": false
+      },
+      "calculator": {
+        "id": "675942905865240001b2ec01",
+        "heading": "calculator with credit card and coins",
+        "file": "public/img/why/calculator.png",
+        "width": 456,
+        "height": 354,
+        "free_distribution": false
+      },
+      "schedule": {
+        "id": "630bc04839559700012da49b",
+        "heading": "clock and calendar",
+        "file": "public/img/why/schedule.png",
+        "width": 455,
+        "height": 316,
+        "free_distribution": false
+      },
+      "pin": {
+        "id": "61a6374f3100530001964f7b",
+        "heading": "pink location marker",
+        "file": "public/img/why/pin.png",
+        "width": 370,
+        "height": 393,
+        "free_distribution": false
+      }
+    }
+  }
+}

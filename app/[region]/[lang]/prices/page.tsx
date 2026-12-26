@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 
+import { Receipt } from "@phosphor-icons/react/dist/ssr";
 import { share } from "@/lib/og/share";
 import Image from "next/image";
-import { Clock, CreditCard, Receipt, Wallet } from "@phosphor-icons/react/dist/ssr";
 
 import { Benefits, Faq, FinalCta, PageHero } from "@/components/site/blocks";
-import { Reveal } from "@/components/site/reveal";
+import { FareParts } from "@/components/site/fare-parts";
 import { ButtonLink, Eyebrow, Placeholder, Section } from "@/components/site/ui";
 import { GET_APP } from "@/lib/site";
 
-export const metadata: Metadata = share("How we charge", "You always see the full MERUS price before you book. Here is what goes into a fare for car rides and parcels.");
+export const metadata: Metadata = share("How we charge", "You always see the full MERUS price before you book. Here is what goes into a fare for car rides and parcels.", "prices");
 
 const see = (
   <ButtonLink href={GET_APP} icon={<Receipt size={20} aria-hidden />}>
@@ -64,21 +64,7 @@ export default function PricesPage() {
       <Section>
         <Eyebrow>What makes up a fare</Eyebrow>
         <h2 className="heading-3 max-w-[680px] md:heading-2">Three parts.<br />One price up front.</h2>
-        <div className="mt-12 grid gap-4 md:grid-cols-3">
-          {[
-            ["01", "Base fare", "A fixed amount that starts every trip."],
-            ["02", "Distance", "A rate for each kilometre on the route."],
-            ["03", "Time", "A rate for each minute the trip takes."],
-          ].map(([n, t, d], i) => (
-            <Reveal key={n} delay={i * 0.06}>
-              <div className="h-full rounded-2xl bg-soft p-8">
-                <span className="caption-1 font-mono text-ember-deep">{n}</span>
-                <p className="heading-5 mt-4 text-ink">{t}</p>
-                <p className="body-3 mt-2 text-slate">{d}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
+        <FareParts />
       </Section>
       <Section className="bg-soft">
         <Eyebrow>Rates</Eyebrow>
@@ -111,10 +97,10 @@ export default function PricesPage() {
       <Benefits
         title="Fair, clear and cashless."
         items={[
-          { icon: <Receipt size={24} />, title: "Price before you book", body: "The amount on the booking screen is the amount you agree to." },
-          { icon: <Wallet size={24} />, title: "Wallet or card", body: "Pay from your MERUS wallet or a saved bank card. No cash." },
-          { icon: <CreditCard size={24} />, title: "Refunds to your wallet", body: "If a trip is refunded, the money goes back to your wallet." },
-          { icon: <Clock size={24} />, title: "Cancellations", body: <Placeholder>cancellation policy</Placeholder> },
+          { art: "calculator", title: "Price before you book", body: "The amount on the booking screen is the amount you agree to." },
+          { art: "card", title: "Wallet or card", body: "Pay from your MERUS wallet or a saved bank card. No cash." },
+          { art: "coins", title: "Refunds to your wallet", body: "If a trip is refunded, the money goes back to your wallet." },
+          { art: "schedule", title: "Cancellations", body: <Placeholder>cancellation policy</Placeholder> },
         ]}
       />
       <Faq

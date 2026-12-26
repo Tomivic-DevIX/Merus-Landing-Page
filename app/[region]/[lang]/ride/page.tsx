@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
+import { Car } from "@phosphor-icons/react/dist/ssr";
 import { share } from "@/lib/og/share";
-import { Car, ChatCircle, House, NavigationArrow, Receipt, Users, Wallet } from "@phosphor-icons/react/dist/ssr";
 
 import { Benefits, Faq, FinalCta, PageHero, Photo, Steps, VehicleCards } from "@/components/site/blocks";
 import { Device } from "@/components/site/device";
@@ -9,7 +9,7 @@ import { ButtonLink, Eyebrow, Phone, Stores } from "@/components/site/ui";
 import { T } from "@/lib/locale";
 import { GET_APP } from "@/lib/site";
 
-export const metadata: Metadata = share("Ride", "Book a car with MERUS. See the route and the full fare before you confirm, then follow your driver on a live map.");
+export const metadata: Metadata = share("Ride", "Book a car with MERUS. See the route and the full fare before you confirm, then follow your driver on a live map.", "ride");
 
 const book = (
   <ButtonLink href={GET_APP} icon={<Car size={20} aria-hidden />}>
@@ -49,12 +49,12 @@ export default function RidePage() {
       <Benefits
         title="Everything you need for the trip."
         items={[
-          { icon: <Receipt size={24} />, title: "Fare up front", body: "The full price shows on the booking screen before you confirm." },
-          { icon: <House size={24} />, title: "Home and Work in one tap", body: "Save the places you go most and book them in one tap." },
-          { icon: <NavigationArrow size={24} />, title: "Live on the map", body: "Watch your driver move in real time, even from your lock screen." },
-          { icon: <Wallet size={24} />, title: "Pay without cash", body: "Pay from your MERUS wallet or a saved bank card." },
-          { icon: <Users size={24} />, title: "Share your trip", body: "Trusted contacts can follow along until you arrive." },
-          { icon: <ChatCircle size={24} />, title: "Chat with your driver", body: "Agree the pickup spot without a phone call." },
+          { art: "fare", title: "Fare up front", body: "The full price shows on the booking screen before you confirm." },
+          { art: "house", title: "Home and Work in one tap", body: "Save the places you go most and book them in one tap." },
+          { art: "pin", title: "Live on the map", body: "Watch your driver move in real time, even from your lock screen." },
+          { art: "card", title: "Pay without cash", body: "Pay from your MERUS wallet or a saved bank card." },
+          { art: "friends", title: "Share your trip", body: "Trusted contacts can follow along until you arrive." },
+          { art: "chat", title: "Chat with your driver", body: "Agree the pickup spot without a phone call." },
         ]}
       />
       <Steps

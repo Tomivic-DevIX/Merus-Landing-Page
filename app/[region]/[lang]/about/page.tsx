@@ -13,7 +13,7 @@ import { getServiceAreas } from "@/lib/areas";
 import { joinNames } from "@/lib/area-types";
 import { GET_APP } from "@/lib/site";
 
-export const metadata: Metadata = share("About", "MERUS brings rides and parcel deliveries together in one app, live in Ilorin and Oyo State.");
+export const metadata: Metadata = share("About", "MERUS brings rides and parcel deliveries together in one app, live in Ilorin and Oyo State.", "about");
 
 const MAPS: Record<string, string> = { ilorin: "/img/maps/area-ilorin.jpg", oyo: "/img/maps/area-oyo.jpg" };
 
