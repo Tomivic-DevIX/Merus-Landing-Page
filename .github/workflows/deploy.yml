@@ -4,7 +4,7 @@ name: Deploy
 # main branch    -> https://www.merusride.com
 on:
   push:
-    branches: [staging, main, deploy/vps]
+    branches: [staging, main]
     paths-ignore: ['**/*.md']
   workflow_dispatch:
 
