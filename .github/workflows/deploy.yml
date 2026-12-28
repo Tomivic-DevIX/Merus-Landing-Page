@@ -2,6 +2,8 @@ name: Deploy
 
 # staging branch -> https://staging.merusride.com
 # main branch    -> https://www.merusride.com
+# The maps and the address search need the secrets MAPBOX_TOKEN and GOOGLE_MAPS_API_KEY. Without them
+# the rest of the site still works. After adding them, run this workflow again.
 on:
   push:
     branches: [staging, main]
