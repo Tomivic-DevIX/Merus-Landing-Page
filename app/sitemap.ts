@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 import { SITE_URL } from "@/lib/site";
 
-const PAGES = ["", "/ride", "/send", "/business", "/drive", "/prices", "/about", "/get-app", "/privacy", "/terms", "/delete-account", "/accessibility"];
+const PAGES = ["", "/ride", "/send", "/business", "/drive", "/about", "/get-app", "/privacy", "/terms", "/delete-account", "/accessibility"];
 
 const LANGS = ["en", "yo", "ha", "ig", "pcm"];
 

@@ -22,7 +22,6 @@ const COLUMNS = [
   {
     title: "Company",
     links: [
-      { label: "Prices", href: "/prices" },
       { label: "Safety", href: "/#safety" },
       { label: "About", href: "/about" },
       { label: "Get the app", href: GET_APP },

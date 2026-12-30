@@ -8,7 +8,7 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   async redirects() {
-    const pages = "ride|send|business|drive|prices|about|get-app|privacy|terms|delete-account|accessibility|styles";
+    const pages = "ride|send|business|drive|about|get-app|privacy|terms|delete-account|accessibility|styles";
     return [
       { source: "/", destination: "/ng/en", permanent: false },
       { source: "/ng", destination: "/ng/en", permanent: false },

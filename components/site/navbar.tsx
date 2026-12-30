@@ -103,7 +103,6 @@ const MENU_ICON: Record<string, string> = {
   "/send": "/img/3d/box.png",
   "/business": "/img/3d/taxi-pin.png",
   "/drive": "/img/3d/motorcycle.png",
-  "/prices": "/img/3d/wallet.png",
   "/about": "/img/3d/shield.png",
 };
 

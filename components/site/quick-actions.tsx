@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
-import { BookOpenText, Car, Download, Headset, MapPin, Package, Receipt } from "lucide-react";
+import { BookOpenText, Car, Download, Headset, MapPin, Package } from "lucide-react";
 
 import { LiquidActionMenu, type LiquidActionItem } from "@/components/motion/liquid-action-menu";
 import { useLocale, useT } from "@/lib/locale";
@@ -34,7 +34,6 @@ export function QuickActions() {
     () => [
       { id: "ride", label: "Book a ride", icon: <Car />, onSelect: () => router.push(href(GET_APP)) },
       { id: "send", label: "Send a parcel", icon: <Package />, onSelect: () => router.push(href("/send")) },
-      { id: "prices", label: "See prices", icon: <Receipt />, onSelect: () => router.push(href("/prices")) },
       { id: "areas", label: "Is my street covered?", icon: <MapPin />, onSelect: () => openArea() },
       { id: "app", label: "Get the app", icon: <Download />, onSelect: () => router.push(href(GET_APP)) },
       { id: "docs", label: "Business docs", icon: <BookOpenText />, onSelect: () => window.location.assign(DOCS_URL) },

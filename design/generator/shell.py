@@ -43,12 +43,12 @@ logic = '''renderVals() {
     const active = this.props.active ?? 'home';
     const areas = [{ name: 'Ilorin', note: 'Kwara State' }, { name: 'Oyo', note: 'Oyo State' }];
     const loop = [...areas, ...areas, ...areas, ...areas, ...areas, ...areas, ...areas, ...areas];
-    const items = [['ride','Ride','Ride.dc.html'],['send','Send','Send.dc.html'],['business','Business','Business.dc.html'],['drive','Drive','Drive.dc.html'],['prices','Prices','Prices.dc.html'],['about','About','About.dc.html']];
+    const items = [['ride','Ride','Ride.dc.html'],['send','Send','Send.dc.html'],['business','Business','Business.dc.html'],['drive','Drive','Drive.dc.html'],['about','About','About.dc.html']];
     const nav = items.map(([id, label, href]) => ({ label, href, current: id === active ? 'page' : 'false', bg: id === active ? '#EEF1F5' : 'transparent', fg: id === active ? '#041F3C' : '#4A5A6C' }));
     return { loop, nav };
   }'''
 
-write('Header.dc.html', doc('MERUS header', hdr, css, props='{"active":{"editor":"enum","options":["home","ride","send","business","drive","prices","about"],"default":"home"}}', logic=logic, h=152))
+write('Header.dc.html', doc('MERUS header', hdr, css, props='{"active":{"editor":"enum","options":["home","ride","send","business","drive","about"],"default":"home"}}', logic=logic, h=152))
 
 col = lambda title, links: f'<div style="display: flex; flex-direction: column; gap: 12px"><p style="margin: 0 0 4px; font-size: 16px; line-height: 24px; font-weight: 600; color: #FFFFFF">{title}</p>' + ''.join(f'<a href="{h}" style="font-size: 14px; line-height: 20px; color: #C9D4E2; text-decoration: none">{t}</a>' for t, h in links) + '</div>'
 
@@ -61,7 +61,7 @@ ftr = f'''<footer style="font-family: 'Manrope', system-ui, sans-serif; width: 1
 <a class="btn" href="#help" style="display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 12px; border: 1px solid #3A5373; color: #FFFFFF; text-decoration: none; font-size: 14px; line-height: 20px; font-weight: 600">{ic("headset", 16, "#FFFFFF")}Get help in the app</a>
 </div>
 <div style="margin-top: 64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 40px">
-{col("Company", [("About us", "About.dc.html"), ("How we charge", "Prices.dc.html"), ("Where we operate", "Area.dc.html"), ("Contact support", "#support")])}
+{col("Company", [("About us", "About.dc.html"), ("Where we operate", "Area.dc.html"), ("Contact support", "#support")])}
 {col("Products", [("Ride", "Ride.dc.html"), ("Send a parcel", "Send.dc.html"), ("Wallet", "Main.dc.html#wallet"), ("Web app", "https://merus.expo.app")])}
 {col("Work with us", [("Drive with MERUS", "Drive.dc.html"), ("MERUS for business", "Business.dc.html"), ("Business API docs", "Business.dc.html#api")])}
 {col("Safety and legal", [("Safety", "Main.dc.html#safety"), ("Privacy", "#privacy"), ("Terms", "#terms"), ("Delete your account", "#delete")])}

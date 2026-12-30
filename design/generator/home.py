@@ -24,7 +24,7 @@ hero = f'''<section style="background: {SOFT}; padding: 48px 40px 96px">
 <h1 class="h1 grad" style="margin: 24px 0 0; max-width: 680px">Your city. Your journey.<br>Connected.</h1>
 <p style="margin: 24px 0 0; max-width: 680px; font-size: 18px; line-height: 28px; font-weight: 500; color: {MUTED}; text-wrap: pretty">Book a car or a bike, send a parcel to anyone and pay from one wallet. You see the price before you book, then watch the trip move on a live map.</p>
 <div style="margin-top: 32px">{btn("Book a ride on the web", icon="car")}</div>
-<div style="margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center">{store("ios")}{store("android")}<a href="Prices.dc.html" style="margin-left: 8px; font-size: 14px; line-height: 20px; font-weight: 600; color: {NAVY}">See prices</a></div>
+<div style="margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center">{store("ios")}{store("android")}</div>
 </div>
 <div style="flex: 1 1 520px; min-width: 0; position: relative; height: 600px; border-radius: 24px; overflow: hidden; background: #DCE6EF">
 <img src="{B['street']}" alt="A car and a delivery rider on a sunny street in Ilorin" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
@@ -215,7 +215,7 @@ qr = section(f'''{eyebrow("Get the app")}<h2 class="h2" style="margin: 0">It is 
 
 # ---------- FAQ + final CTA
 faqs = [('How do I pay for a trip?', 'From your MERUS wallet or a saved bank card. MERUS does not take cash, so you never need change.'),
-        ('Will I know the price before I book?', 'Yes. The full fare shows on the booking screen before you confirm. See how we charge on the prices page.'),
+        ('Will I know the price before I book?', 'Yes. The full fare shows on the booking screen before you confirm.'),
         ('Where does MERUS work?', 'Ilorin in Kwara State and Oyo State today. Set a pickup in the app to check that your street is covered.'),
         ('How heavy can my parcel be?', 'Up to 15 kg by bike and up to 80 kg by car.'),
         ('How does the delivery code work?', 'The receiver gets a code. The rider hands over the parcel only after the receiver shares that code.'),

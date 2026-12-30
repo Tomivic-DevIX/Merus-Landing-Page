@@ -155,22 +155,6 @@
         "height": 456,
         "free_distribution": false
       },
-      "calculator": {
-        "id": "675942905865240001b2ec01",
-        "heading": "calculator with credit card and coins",
-        "file": "public/img/why/calculator.png",
-        "width": 456,
-        "height": 354,
-        "free_distribution": false
-      },
-      "schedule": {
-        "id": "630bc04839559700012da49b",
-        "heading": "clock and calendar",
-        "file": "public/img/why/schedule.png",
-        "width": 455,
-        "height": 316,
-        "free_distribution": false
-      },
       "pin": {
         "id": "61a6374f3100530001964f7b",
         "heading": "pink location marker",

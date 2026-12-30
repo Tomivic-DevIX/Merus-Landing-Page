@@ -47,15 +47,6 @@ export const OG_CARDS = {
     focus: "40% center",
     card: { icon: "wheel", title: "Ready when you are", sub: "Go online once you are approved", progress: 0.8 },
   },
-  "prices": {
-    alt: "How MERUS charges",
-    eyebrow: "How we charge",
-    title: "The full price,\nbefore you book.",
-    sub: "No cash and no surprises. Every naira has a receipt.",
-    photo: "/img/share/car.jpg",
-    focus: "70% center",
-    card: { icon: "receipt", title: "Full fare, up front", sub: "Paid from your MERUS wallet", progress: 1 },
-  },
   "about": {
     alt: "About MERUS",
     eyebrow: "About MERUS",

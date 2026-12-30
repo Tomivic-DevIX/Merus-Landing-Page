@@ -20,8 +20,6 @@ export const WHY_ART = {
   trophy: { w: 407, h: 370 },
   earnings: { w: 456, h: 318 },
   shield: { w: 398, h: 456 },
-  calculator: { w: 456, h: 354 },
-  schedule: { w: 455, h: 316 },
 } as const;
 
 export type WhyArt = keyof typeof WHY_ART;

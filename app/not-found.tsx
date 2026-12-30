@@ -6,7 +6,7 @@ import { LostPage } from "@/components/site/lost-page";
 import { DOCS_URL, GET_APP } from "@/lib/site";
 
 const LISTS = [
-  { title: "For riders", links: [["Book a ride", GET_APP], ["How we charge", "/prices"], ["Ride with MERUS", "/ride"]] },
+  { title: "For riders", links: [["Book a ride", GET_APP], ["Ride with MERUS", "/ride"]] },
   { title: "For senders", links: [["Send a parcel", "/send"], ["Parcel sizes", "/send"], ["Delivery code", "/send"]] },
   { title: "For drivers", links: [["Start driving", "/drive"], ["What you need", "/drive"], ["Earnings", "/drive"]] },
   { title: "More links", links: [["MERUS for business", "/business"], ["Business docs", DOCS_URL], ["About us", "/about"]] },

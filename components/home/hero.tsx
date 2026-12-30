@@ -259,16 +259,10 @@ export function Hero({ areas }: { areas: ServiceArea[] }) {
 
         <motion.div {...rise(2)} className="mt-[clamp(16px,2.6svh,28px)] flex flex-wrap items-center justify-center gap-x-2 gap-y-2 sm:gap-x-4">
           <JoinedButton href={href(GET_APP)}>{t("cta.book")}</JoinedButton>
-          <div className="flex items-center gap-2">
-            <Link href={href("/prices")} className="button-md rounded-full px-3 py-2 text-mist max-[350px]:hidden transition-colors duration-200 ease-out hover:bg-white/5 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember">
-              {t("cta.prices")}
-            </Link>
-            <span aria-hidden className="hidden h-4 w-px bg-white/15 sm:block" />
-            <Link href={href(DOCS_URL)} className="button-md hidden items-center gap-1.5 rounded-full px-3 py-2 text-mist sm:flex transition-colors duration-200 ease-out hover:bg-white/5 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember">
-              <Code size={18} weight="bold" className="text-ember" aria-hidden />
-              Business docs
-            </Link>
-          </div>
+          <Link href={href(DOCS_URL)} className="button-md hidden items-center gap-1.5 rounded-full px-3 py-2 text-mist sm:flex transition-colors duration-200 ease-out hover:bg-white/5 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember">
+            <Code size={18} weight="bold" className="text-ember" aria-hidden />
+            Business docs
+          </Link>
         </motion.div>
 
         {/* Where MERUS runs today, from the live service areas. On a phone the strip at the top already says it. */}

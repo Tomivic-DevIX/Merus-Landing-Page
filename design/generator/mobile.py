@@ -47,8 +47,7 @@ wal = S(f'''{eyebrow("Wallet")}<h2 style="margin: 0; font-size: 36px; line-heigh
 <p style="margin: 16px 0 0; display: flex; align-items: center; gap: 8px; font-size: 12px; line-height: 16px; color: {MUTED}">{ic("eye", 16, MUTED)}Tap your wallet to see your cards</p>
 <div style="margin-top: 16px; height: 216px; position: relative"><div style="position: absolute; left: 50%; top: 0; margin-left: -210px; transform: scale(0.83); transform-origin: top center">{wallet_closed.replace('onClick="{{ toggleWallet }}"', '')}</div></div>''', bg=SOFT)
 
-fab_bar = f'''<div style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; padding: 12px 16px 16px; background: rgba(255,255,255,0.9); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-top: 1px solid {LINE}; display: flex; gap: 8px; align-items: center">
-<a class="btn" href="Prices.dc.html" style="flex: 1; display: flex; justify-content: center; padding: 12px 16px; border-radius: 12px; background: {NAVY}; color: #FFFFFF; text-decoration: none; font-size: 16px; line-height: 24px; font-weight: 600">See prices</a>
+fab_bar = f'''<div style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; padding: 12px 16px 16px; background: rgba(255,255,255,0.9); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-top: 1px solid {LINE}; display: flex; justify-content: flex-end; align-items: center">
 <a href="Menu.dc.html" aria-label="Quick actions" style="width: 48px; height: 48px; border-radius: 9999px; background: {ORANGE}; display: flex; align-items: center; justify-content: center">{ic("plus", 24, "#FFFFFF")}</a>
 </div>'''
 
@@ -59,7 +58,7 @@ body = f'''<div style="width: 390px; min-height: 2900px; position: relative; fon
 </div>'''
 write('Mobile.dc.html', doc('MERUS home on a phone', body, MCSS, w=390, h=2900))
 
-links = ['Ride', 'Send', 'Business', 'Drive', 'Prices', 'About']
+links = ['Ride', 'Send', 'Business', 'Drive', 'About']
 items = ''.join(f'<a class="rise" href="{l}.dc.html" style="display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid {LINE}; color: {INK}; text-decoration: none; font-size: 30px; line-height: 36px; font-weight: 600; letter-spacing: -0.02em; animation-delay: {k * 60}ms">{l}</a>' for k, l in enumerate(links))
 mm = f'''<div style="width: 390px; height: 844px; position: relative; font-family: 'Manrope', system-ui, sans-serif; color: {INK}; background: rgba(245,246,248,0.96); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); display: flex; flex-direction: column">
 <div style="padding: 12px 12px 0"><div style="display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 8px 16px; border-radius: 9999px; background: #FFFFFF; border: 1px solid rgba(4,31,60,0.08)">

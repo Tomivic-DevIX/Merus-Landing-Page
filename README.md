@@ -22,7 +22,7 @@ Open http://localhost:3000. Pages live under `/{region}/{lang}`, for example `/n
 
 ## Where things are
 
-- `app/[region]/[lang]` holds the pages: home, ride, send, business, drive, prices, about, get app and the legal pages
+- `app/[region]/[lang]` holds the pages: home, ride, send, business, drive, about, get app and the legal pages
 - `components/home` holds the home page sections, including the maps
 - `components/site` holds shared parts: header, footer, glass buttons, welcome and cookie notices
 - `components/motion` and `components/kokonutui` hold vendored animation components

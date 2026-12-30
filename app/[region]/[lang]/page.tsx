@@ -273,7 +273,7 @@ export default async function Home() {
         }
         items={[
           { q: "How do I pay for a trip?", a: "From your MERUS wallet or a saved bank card. MERUS does not take cash, so you never need change." },
-          { q: "Will I know the price before I book?", a: "Yes. The full fare shows on the booking screen before you confirm. See how we charge on the prices page." },
+          { q: "Will I know the price before I book?", a: "Yes. The full fare shows on the booking screen before you confirm." },
           { q: "Where does MERUS work?", a: `${areas.length ? joinNames(areas) : "Ilorin and Oyo State"} today. Check your street from the bar at the top of this page.` },
           { q: "How heavy can my parcel be?", a: "Up to 15 kg by bike and up to 80 kg by car." },
           { q: "How does the delivery code work?", a: "The receiver gets a code. The rider hands over the parcel only after the receiver shares that code." },

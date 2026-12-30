@@ -60,13 +60,13 @@ a{color:#C94E00}a:hover{color:#9E3D00}
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"active": {"editor": "enum", "options": ["home", "ride", "send", "business", "drive", "prices", "about"], "default": "home"}, "$preview": {"width": 1440, "height": 152}}'>
+<script type="text/x-dc" data-dc-script data-props='{"active": {"editor": "enum", "options": ["home", "ride", "send", "business", "drive",  "about"], "default": "home"}, "$preview": {"width": 1440, "height": 152}}'>
 class Component extends DCLogic {
   renderVals() {
     const active = this.props.active ?? 'home';
     const areas = [{ name: 'Ilorin', note: 'Kwara State' }, { name: 'Oyo', note: 'Oyo State' }];
     const loop = [...areas, ...areas, ...areas, ...areas, ...areas, ...areas, ...areas, ...areas];
-    const items = [['ride','Ride','Ride.dc.html'],['send','Send','Send.dc.html'],['business','Business','Business.dc.html'],['drive','Drive','Drive.dc.html'],['prices','Prices','Prices.dc.html'],['about','About','About.dc.html']];
+    const items = [['ride','Ride','Ride.dc.html'],['send','Send','Send.dc.html'],['business','Business','Business.dc.html'],['drive','Drive','Drive.dc.html'],['about','About','About.dc.html']];
     const nav = items.map(([id, label, href]) => ({ label, href, current: id === active ? 'page' : 'false', bg: id === active ? '#EEF1F5' : 'transparent', fg: id === active ? '#041F3C' : '#4A5A6C' }));
     return { loop, nav };
   }

@@ -68,7 +68,7 @@ export default function RidePage() {
       <Faq
         title="Ride questions."
         items={[
-          { q: "How is my fare worked out?", a: "The fare depends on the distance and time of your trip. The full amount shows before you book. See the prices page for the details." },
+          { q: "How is my fare worked out?", a: "The fare depends on the distance and time of your trip. The full amount shows before you book." },
           { q: "How do I pay?", a: "From your MERUS wallet or a saved bank card. MERUS does not take cash." },
           { q: "How do I know my driver is coming?", a: "Your driver moves on the live map. On iPhone the trip also shows on your lock screen as a Live Activity." },
           { q: "Can someone follow my trip?", a: "Yes. Add trusted contacts and share the trip from the trip screen." },

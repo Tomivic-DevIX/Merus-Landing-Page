@@ -22,7 +22,6 @@ export const NAV = [
   { href: "/send", key: "nav.send" },
   { href: "/business", key: "nav.business" },
   { href: "/drive", key: "nav.drive" },
-  { href: "/prices", key: "nav.prices" },
   { href: "/about", key: "nav.about" },
 ] as const;
 

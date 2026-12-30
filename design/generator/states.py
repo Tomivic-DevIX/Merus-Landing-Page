@@ -71,7 +71,7 @@ alogic = '''renderVals() {
 write('Area.dc.html', doc('MERUS service areas', backdrop(area), MCSS, logic=alogic, h=900))
 
 # ---------- liquid action menu (open)
-acts = [('car', 'Book a ride', 'https://merus.expo.app'), ('package', 'Send a parcel', 'Send.dc.html'), ('receipt', 'See prices', 'Prices.dc.html'), ('qr-code', 'Get the app', 'Main.dc.html'), ('code', 'Business API docs', 'Business.dc.html#api'), ('headset', 'Talk to support', '#support')]
+acts = [('car', 'Book a ride', 'https://merus.expo.app'), ('package', 'Send a parcel', 'Send.dc.html'), ('qr-code', 'Get the app', 'Main.dc.html'), ('code', 'Business API docs', 'Business.dc.html#api'), ('headset', 'Talk to support', '#support')]
 pills = ''.join(f'<a class="pill" href="{h}" style="display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-radius: 9999px; background: #FFFFFF; border: 1px solid {LINE}; color: {INK}; text-decoration: none; font-size: 14px; line-height: 20px; font-weight: 600; box-shadow: 0 8px 24px rgba(4,31,60,0.12); transform-origin: right bottom; animation-delay: {(len(acts) - 1 - k) * 60}ms">{ic(i, 16, ORANGE)}{l}</a>' for k, (i, l, h) in enumerate(acts))
 menu = f'''<div style="position: absolute; right: 24px; bottom: 24px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px">
 <p style="margin: 0 0 8px; padding: 4px 12px; border-radius: 9999px; background: rgba(255,255,255,0.9); font-size: 12px; line-height: 16px; color: {MUTED}">Quick actions</p>
